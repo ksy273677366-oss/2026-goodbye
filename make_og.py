@@ -90,7 +90,10 @@ x0 = 78 * SS
 
 # 상단 메타
 draw_tracked(d, x0, 68 * SS, "2026 YEAR-END SCREENING", f_mono_s, OFF, 2.6)
-draw_tracked(d, 760 * SS, 68 * SS, "REEL 26", f_mono_s, STONE, 2.6)
+reel = "REEL 26"
+reel_w = text_w(d, reel, f_mono_s) + (len(reel) - 1) * 2.6 * SS
+reel_x = 748 * SS - reel_w - text_w(d, "x", f_mono_s) // 3
+draw_tracked(d, 748 * SS - reel_w, 68 * SS, reel, f_mono_s, STONE, 2.6)
 d.line([(x0, 100 * SS), (748 * SS, 100 * SS)], fill=(234, 229, 220, 58), width=SS)
 
 # 타이틀

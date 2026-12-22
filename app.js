@@ -166,6 +166,7 @@
     const dearName = $('#dearName');
     sleeveTo.textContent = toName;
     sleeveTo.classList.toggle('is-latin', latin);
+    sleeveTo.classList.toggle('is-long', toName.length > 12);
     dearName.textContent = toName;
     dearName.classList.toggle('is-latin', latin);
     document.title = toName + '에게 — 2026 연말 연하장';
@@ -351,6 +352,7 @@
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
             stage.classList.add('is-entered');
+            setTimeout(function () { stage.classList.remove('is-entered'); }, 1150);
             $('#redrawBtn').focus({ preventScroll: true });
             busy = false;
           });
