@@ -28,10 +28,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Gowun+Batang:wght@400;700&amp;family=JetBrains+Mono:wght@300;400;500&amp;family=Noto+Sans+KR:wght@300;400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
 
+<div class="projector-glow" aria-hidden="true"></div>
+<canvas class="snow-dust" id="snowDust" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <div class="flash" id="flash" aria-hidden="true"></div>
 
@@ -57,7 +59,7 @@
   <section class="opening" id="opening" aria-labelledby="heroTitle">
     <div class="wrap">
       <div class="hero-meta">
-        <span>REEL 26 — YEAR-END SCREENING</span>
+        <span><span class="hero-star" aria-hidden="true">✦</span> REEL 26 — YEAR-END SCREENING</span>
         <span id="heroScenes">SCENE 01–33</span>
       </div>
       <h1 class="hero-title" id="heroTitle">A Year-End<br>Letter<span class="dot">.</span></h1>
@@ -294,6 +296,6 @@
 
 <script src="vendor/html2canvas.min.js?v=13"></script>
 <script src="quotes.js?v=13"></script>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

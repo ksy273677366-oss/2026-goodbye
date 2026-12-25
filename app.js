@@ -1435,12 +1435,94 @@
     });
   }
 
+  /* ── 은은한 눈송이·영사기 먼지 입자 (배경 캔버스) ───────────── */
+  function initSnowDust() {
+    const canvas = document.getElementById('snowDust');
+    if (!canvas || !canvas.getContext) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, dpr = 1, raf = 0, running = true;
+    const particles = [];
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawn(randomY) {
+      const isGold = Math.random() < 0.34;
+      const isSnow = Math.random() < 0.55;
+      return {
+        x: Math.random() * w,
+        y: randomY ? Math.random() * h : -8 - Math.random() * 40,
+        r: isSnow ? (0.8 + Math.random() * 1.45) : (0.55 + Math.random() * 0.9),
+        vy: isSnow ? (0.14 + Math.random() * 0.24) : (0.04 + Math.random() * 0.1),
+        vx: (Math.random() - 0.5) * 0.12,
+        drift: Math.random() * Math.PI * 2,
+        driftSpeed: 0.004 + Math.random() * 0.008,
+        alpha: isGold ? (0.22 + Math.random() * 0.3) : (0.16 + Math.random() * 0.28),
+        twinkle: Math.random() * Math.PI * 2,
+        gold: isGold
+      };
+    }
+
+    function seed() {
+      particles.length = 0;
+      const count = w < 640 ? 28 : 42;
+      for (let i = 0; i < count; i++) particles.push(spawn(true));
+    }
+
+    function frame() {
+      if (!running) { raf = 0; return; }
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.drift += p.driftSpeed;
+        p.twinkle += 0.015;
+        p.x += p.vx + Math.sin(p.drift) * 0.12;
+        p.y += p.vy;
+        if (p.y > h + 12 || p.x < -16 || p.x > w + 16) {
+          particles[i] = spawn(false);
+          continue;
+        }
+        const a = p.alpha * (0.65 + 0.35 * Math.sin(p.twinkle));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.gold
+          ? ('rgba(218,188,128,' + a.toFixed(3) + ')')
+          : ('rgba(242,237,228,' + a.toFixed(3) + ')');
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    resize();
+    seed();
+    raf = requestAnimationFrame(frame);
+
+    window.addEventListener('resize', function () {
+      resize();
+      seed();
+    }, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      running = !document.hidden;
+      if (running && !raf) raf = requestAnimationFrame(frame);
+    });
+  }
+
   /* ── INIT ─────────────────────────────────────────────────── */
   function init() {
     if (!TOTAL) {
       console.warn('YEAR_END_QUOTES 데이터가 없습니다.');
       return;
     }
+    initSnowDust();
     applyPersonalization();
     applyTotalLabels();
     buildPips();
