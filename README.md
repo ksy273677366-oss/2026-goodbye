@@ -4,8 +4,8 @@
 열다섯 편의 영화 명대사 중 한 장면을 랜덤으로 뽑아 편지 카드로 보여 주고,
 방문자는 `2026 Special Thanks` 엔딩 크레딧에 자기 이름을 몇 번이든 올릴 수 있어요.
 
-- **웹페이지**: https://ksy273677366-oss.github.io/2026-year-end-letter/
-- **저장소**: https://github.com/ksy273677366-oss/2026-year-end-letter
+- **웹페이지**: https://ksy273677366-oss.github.io/2026-goodbye/
+- **저장소**: https://github.com/ksy273677366-oss/2026-goodbye
 - **개인화 링크**: `…/?to=조한나` → 봉투와 편지에 `FOR. 조한나` / `Dear. 조한나`
 - **특정 카드 링크**: `…/?card=3` → 봉투를 열면 3번 장면(그녀)이 나옴 (`이 카드 링크 복사` 버튼이 만들어 주는 주소)
 
