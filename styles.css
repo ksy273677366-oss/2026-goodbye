@@ -7,9 +7,9 @@
   --bg:#0c0c0d;
   --bg-deep:#08080a;
   --bg-soft:#141416;
-  --paper:#f5f2eb;
-  --paper-dim:#ece8df;
-  --paper-line:rgba(27,26,23,.2);
+  --paper:#faf9f5;
+  --paper-dim:#f2f0ea;
+  --paper-line:rgba(27,26,23,.18);
   --ink:#1b1a18;
   --ink-2:#4d4840;
   --ink-3:#7d766a;
@@ -259,10 +259,10 @@ main{position:relative;z-index:3}
   position:relative;
   width:100%;aspect-ratio:1.52 / 1;
   background:
-    radial-gradient(120% 140% at 12% 0%, rgba(255,255,255,.55), rgba(255,255,255,0) 48%),
-    linear-gradient(180deg, #f8f6f1 0%, #efece4 100%);
+    radial-gradient(120% 140% at 12% 0%, rgba(255,255,255,.72), rgba(255,255,255,0) 50%),
+    linear-gradient(180deg, #fcfbf8 0%, #f4f2ec 100%);
   color:var(--ink);
-  border:1px solid rgba(27,26,23,.28);
+  border:1px solid rgba(27,26,23,.24);
   border-radius:2px;
   cursor:pointer;
   user-select:none;

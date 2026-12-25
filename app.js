@@ -1461,23 +1461,23 @@
     }
 
     function spawn(randomY) {
-      const big = Math.random() < 0.35;
+      const big = Math.random() < 0.3;
       return {
         x: Math.random() * w,
         y: randomY ? Math.random() * h : -12 - Math.random() * 50,
-        r: big ? (2.1 + Math.random() * 1.4) : (1.1 + Math.random() * 1.1),
-        vy: big ? (0.48 + Math.random() * 0.42) : (0.28 + Math.random() * 0.28),
-        vx: (Math.random() - 0.5) * 0.22,
+        r: big ? (1.8 + Math.random() * 1.1) : (1.0 + Math.random() * 0.9),
+        vy: big ? (0.4 + Math.random() * 0.34) : (0.24 + Math.random() * 0.24),
+        vx: (Math.random() - 0.5) * 0.18,
         drift: Math.random() * Math.PI * 2,
-        driftSpeed: 0.008 + Math.random() * 0.012,
-        alpha: big ? (0.58 + Math.random() * 0.3) : (0.36 + Math.random() * 0.34),
+        driftSpeed: 0.007 + Math.random() * 0.011,
+        alpha: big ? (0.42 + Math.random() * 0.22) : (0.26 + Math.random() * 0.24),
         twinkle: Math.random() * Math.PI * 2
       };
     }
 
     function seed() {
       particles.length = 0;
-      const count = w < 640 ? 48 : 74;
+      const count = w < 640 ? 34 : 52;
       for (let i = 0; i < count; i++) particles.push(spawn(true));
     }
 
@@ -1498,8 +1498,8 @@
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')';
-        ctx.shadowColor = 'rgba(255,255,255,0.45)';
-        ctx.shadowBlur = p.r > 2 ? 4 : 2;
+        ctx.shadowColor = 'rgba(255,255,255,0.32)';
+        ctx.shadowBlur = p.r > 2 ? 2.5 : 1.5;
         ctx.fill();
       }
       ctx.shadowBlur = 0;
