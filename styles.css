@@ -714,14 +714,8 @@ img,svg{display:block}
 }
 /* quiet seed line */
 .credit-entry.is-seed .e-name{color:#c9c2b5}
-/* visitor-added entries — vermilion accent so they stand apart from the seeds */
-.credit-entry:not(.is-seed){
-  padding:7px 16px 7px 18px;
-  background:rgba(176,58,46,.13);
-  box-shadow:inset 2px 0 0 var(--vermilion), inset 0 0 0 1px rgba(176,58,46,.22);
-  border-radius:2px;
-}
-.credit-entry:not(.is-seed) .e-dot{display:inline-block}
+/* visitor-added entries — no box: just a small vermilion dot beside the name */
+.credit-entry:not(.is-seed) .e-dot{display:inline-block;width:5px;height:5px}
 .credit-entry:not(.is-seed) .e-name{color:#fff4e8;font-weight:700}
 .credit-entry:not(.is-seed) .e-msg{color:#cbbfb2}
 .credit-entry:not(.is-seed).is-new .e-dot{animation:dotPulse 1.6s ease-in-out infinite}
@@ -731,9 +725,9 @@ img,svg{display:block}
 }
 .credit-entry.is-flash{animation:entryFlash 1.7s ease-out both}
 @keyframes entryFlash{
-  0%{background:rgba(176,58,46,.13)}
-  16%{background:rgba(176,58,46,.46)}
-  100%{background:rgba(176,58,46,.13)}
+  0%{opacity:.55}
+  20%{opacity:1}
+  100%{opacity:1}
 }
 .credit-end .credit-role{letter-spacing:.34em}
 .credit-end .see{
@@ -1035,6 +1029,6 @@ img,svg{display:block}
   .letter-world.is-entered .letter-card,.letter-world .letter-card.is-revealed{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
   .flash.is-on{animation:none;opacity:0}
-  .credit-entry.is-flash{animation:none;background:rgba(176,58,46,.24)}
+  .credit-entry.is-flash{animation:none}
   .credit-entry.is-new .e-dot{animation:none}
 }
