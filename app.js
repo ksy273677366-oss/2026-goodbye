@@ -180,6 +180,9 @@
     let player = null, ready = false, apiLoading = false, apiReady = false, apiFailed = false;
     let wantId = null, unlocked = false, enabled = true, shouldPlay = false;
     let fadeTimer = null;
+    let loadedId = null;   // 플레이어에 지금 올라가 있는 영상
+    let fadedId = null;    // 볼륨 페이드를 마친 영상 (버퍼링마다 볼륨이 0으로 돌아가지 않게)
+    let retryCount = 0;
     const broken = Object.create(null);
 
     function loadApi() {
@@ -204,15 +207,37 @@
     function stopFade() {
       if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
     }
-    function fadeIn() {
+    // 짧은 페이드인 — setVolume 호출을 5번으로 줄여 모바일에서 끊김을 막는다
+    function fadeIn(id) {
+      if (!player || !id || fadedId === id) return;
       stopFade();
-      let v = 0;
+      fadedId = id;
+      const steps = [6, 12, 18, 23, VOL];
+      let i = 0;
       try { player.setVolume(0); } catch (_) {}
       fadeTimer = setInterval(function () {
-        v = Math.min(VOL, v + 2);
-        try { player.setVolume(v); } catch (_) {}
-        if (v >= VOL) stopFade();
-      }, 110);
+        try { player.setVolume(steps[i]); } catch (_) {}
+        i++;
+        if (i >= steps.length) stopFade();
+      }, 160);
+    }
+
+    function startTrack(id) {
+      if (!ready || !player || !id) return;
+      try {
+        const cur = player.getVideoData ? player.getVideoData().video_id : '';
+        if (cur === id && loadedId === id) {
+          // 같은 영상이면 다시 불러오지 않고, 멈춰 있을 때만 재생을 건다
+          const st = player.getPlayerState ? player.getPlayerState() : 1;
+          if (st === 2 || st === 5 || st === -1) player.playVideo();
+          return;
+        }
+        loadedId = id;
+        fadedId = null;
+        retryCount = 0;
+        stopFade();
+        player.loadVideoById(id); // loadVideoById가 로드와 재생을 함께 한다 (별도 playVideo 호출 안 함)
+      } catch (_) {}
     }
 
     function createPlayer() {
@@ -230,21 +255,27 @@
                 if (broken[wantId]) { Sound.setAmbient(true); return; }
                 try {
                   const cur = player.getVideoData ? player.getVideoData().video_id : '';
-                  if (cur === wantId) player.playVideo();
-                  else { player.loadVideoById(wantId); player.playVideo(); }
+                  if (cur === wantId) { loadedId = wantId; player.playVideo(); }
+                  else startTrack(wantId);
                 } catch (_) {}
               }
             },
             onStateChange: function (e) {
-              if (!player) return;
+              if (!player || !e) return;
               const host = document.getElementById('ytHost');
-              if (host && e) host.dataset.ytState = String(e.data);
-              if (e && e.data === 1) { fadeIn(); }
-              else if (e && e.data === 0) { // ended → loop
+              if (host) host.dataset.ytState = String(e.data);
+              if (e.data === 1) {
+                retryCount = 0;
+                fadeIn(wantId);
+              } else if (e.data === 0) { // ended → loop
                 try { player.seekTo(0, true); player.playVideo(); } catch (_) {}
-              } else if (e && (e.data === 5 || e.data === -1 || e.data === 2) && shouldPlay && enabled && unlocked) {
-                // autoplay:0으로 만든 플레이어는 loadVideoById 후 큐 상태에 머무를 수 있어 한 번 더 재생을 건다
-                try { player.playVideo(); } catch (_) {}
+              } else if ((e.data === 5 || e.data === -1) && shouldPlay && enabled && unlocked && retryCount < 2) {
+                // 큐 상태에 머무는 경우에만 짧게 한 번 더 재생을 건다 (반복 호출로 재시작 루프를 만들지 않도록)
+                retryCount++;
+                setTimeout(function () {
+                  if (!shouldPlay || !enabled || !unlocked) return;
+                  try { player.playVideo(); } catch (_) {}
+                }, 300);
               }
             },
             onError: function (e) {
@@ -259,16 +290,23 @@
           }
         };
         if (wantId) opts.videoId = wantId;
+        loadedId = wantId || null;
         host.dataset.ytVideo = wantId || '';
         player = new window.YT.Player(host, opts);
       } catch (_) { player = null; }
     }
 
+    function pauseNow() {
+      stopFade();
+      try { if (player && player.pauseVideo) player.pauseVideo(); } catch (_) {}
+    }
+
     function stop() {
       shouldPlay = false;
+      fadedId = null;
       stopFade();
       Sound.setAmbient(false);
-      try { if (player && player.pauseVideo) player.pauseVideo(); } catch (_) {}
+      pauseNow();
     }
 
     function playFor(id) {
@@ -279,17 +317,14 @@
       if (!wantId) { stop(); return; }
       if (broken[wantId]) { shouldPlay = false; Sound.setAmbient(true); return; }
       shouldPlay = true;
+      retryCount = 0;
       Sound.setAmbient(false);
       loadApi();
       if (apiFailed) { Sound.setAmbient(true); return; }
       if (!apiReady || !(window.YT && window.YT.Player)) return; // API 로드 후 playFor/onReady가 이어 받음
       if (!player) { createPlayer(); return; }
       if (!ready) return;
-      try {
-        const cur = player.getVideoData ? player.getVideoData().video_id : '';
-        if (cur === wantId) player.playVideo();
-        else { player.loadVideoById(wantId); player.playVideo(); }
-      } catch (_) {}
+      startTrack(wantId);
     }
 
     return {
@@ -307,6 +342,7 @@
         else stop();
       },
       playFor: playFor,
+      pauseNow: pauseNow,
       currentId: function () { return wantId; }
     };
   })();
@@ -568,6 +604,7 @@
     const card = $('#letterCard');
     wrap.classList.add('is-loading');
 
+    YtBgm.pauseNow();
     Sound.unlock();
     Sound.drumroll(1.0);
 
