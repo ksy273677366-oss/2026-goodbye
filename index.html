@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#0c0c0d">
 <meta name="color-scheme" content="dark">
 <title>2026 연말 연하장 — A Year-End Letter</title>
-<meta name="description" content="올해를 함께해 준 당신에게 건네는, 열다섯 편의 영화와 한 줄의 마음. 그리고 2026 엔딩 크레딧.">
+<meta name="description" content="올해를 함께해 준 당신에게 건네는, 한 줄의 마음. 그리고 2026 엔딩 크레딧.">
 <meta name="robots" content="noindex, nofollow">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="2026 연말 연하장">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="2026 연말 연하장 — A Year-End Letter">
-<meta property="og:description" content="올해를 함께해 준 당신에게 건네는, 열다섯 편의 영화와 한 줄의 마음. 그리고 2026 엔딩 크레딧.">
+<meta property="og:description" content="올해를 함께해 준 당신에게 건네는, 한 줄의 마음. 그리고 2026 엔딩 크레딧.">
 <meta property="og:url" content="https://ksy273677366-oss.github.io/2026-goodbye/">
 <meta property="og:image" content="https://ksy273677366-oss.github.io/2026-goodbye/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="2026 연말 연하장 — A Year-End Letter">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2026 연말 연하장 — A Year-End Letter">
-<meta name="twitter:description" content="열다섯 편의 영화와 한 줄의 마음, 그리고 2026 엔딩 크레딧.">
+<meta name="twitter:description" content="올해를 함께해 준 당신에게 건네는 한 줄의 마음, 그리고 2026 엔딩 크레딧.">
 <meta name="twitter:image" content="https://ksy273677366-oss.github.io/2026-goodbye/og-image.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0d'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23b03a2e'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='19' fill='%23f2ede4'%3E26%3C/text%3E%3C/svg%3E">
@@ -49,17 +49,17 @@
     <div class="wrap">
       <div class="hero-meta">
         <span>REEL 26 — YEAR-END SCREENING</span>
-        <span>SCENE 01–15</span>
+        <span id="heroScenes">SCENE 01–31</span>
       </div>
       <h1 class="hero-title" id="heroTitle">A Year-End<br>Letter<span class="dot">.</span></h1>
-      <p class="hero-sub">올해를 함께해 준 당신에게 건네는,<br>열다섯 편의 장면과 한 줄의 마음.</p>
+      <p class="hero-sub">올해를 함께해 준 당신에게.</p>
 
       <div class="sleeve-zone">
         <div class="sleeve" id="sleeve" role="button" tabindex="0" aria-label="2026 연하장 봉투 — 눌러서 열기">
           <div class="sleeve-inner">
             <div class="sleeve-top">
               <span>2026 YEAR-END SCREENING</span>
-              <span>NO. 001 / 015</span>
+              <span id="sleeveNo">NO. 001 / 031</span>
             </div>
             <div class="sleeve-mid">
               <span class="sleeve-for-label">FOR.</span>
@@ -90,7 +90,7 @@
           </div>
           <div class="countdown-bar" aria-hidden="true"><span></span></div>
         </div>
-        <p class="open-meta">2.39 : 1 · SCENE 01–15 · 24 FPS</p>
+        <p class="open-meta" id="openMeta">2.39 : 1 · SCENE 01–31 · 24 FPS</p>
       </div>
     </div>
   </section>
@@ -124,16 +124,30 @@
 
           <hr class="card-rule">
 
-          <div class="note">
-            <p class="note-kicker">A NOTE FROM SEORYEONG</p>
-            <p class="note-msg" id="noteMsg"></p>
-            <div class="note-sign">
-              <div class="note-sign-text">
-                <span class="sign-when">2026년의 끝에서</span>
-                <span class="sign-name">서영</span>
-              </div>
-              <span class="stamp" aria-hidden="true">서영</span>
+          <figure class="still" id="stillWrap">
+            <div class="still-frame">
+              <img class="still-img" id="stillImg" alt="" loading="lazy" decoding="async" crossorigin="anonymous">
             </div>
+            <figcaption class="still-cap">
+              <span id="stillCredit">STILL</span>
+              <span class="still-cap-mark" aria-hidden="true">REEL 26</span>
+            </figcaption>
+          </figure>
+
+          <div class="film-info">
+            <p class="film-line">
+              <span class="film-dir-label">DIRECTED BY</span>
+              <span class="film-dir" id="filmDir"></span>
+            </p>
+            <p class="film-text" id="filmInfoText"></p>
+          </div>
+
+          <div class="note-sign">
+            <div class="sign-text">
+              <span class="sign-when">2026년의 끝에서</span>
+              <span class="sign-name">서영</span>
+            </div>
+            <span class="stamp" aria-hidden="true">서영</span>
           </div>
 
           <footer class="card-foot">
@@ -159,6 +173,10 @@
           <button class="btn btn-ghost" id="allQuotesBtn" type="button">전체 대사 모아보기</button>
           <button class="btn btn-ghost" id="copyLinkBtn" type="button">이 카드 링크 복사</button>
         </div>
+        <button class="btn btn-ghost btn-save" id="saveJpgBtn" type="button">
+          <span>이 카드 저장 · JPG</span>
+          <span class="btn-mono" aria-hidden="true">DOWNLOAD ↓</span>
+        </button>
       </div>
 
       <a class="scroll-cue" href="#credits">
@@ -168,6 +186,11 @@
       </a>
     </div>
   </section>
+
+  <!-- hidden YouTube audio host (OST BGM) -->
+  <div class="yt-host" id="ytHost" aria-hidden="true">
+    <div id="ytPlayer"></div>
+  </div>
 
   <!-- ─────────── 03 · END CREDITS ─────────── -->
   <section class="credits" id="credits" aria-labelledby="creditsTitle">
@@ -230,6 +253,7 @@
 <footer class="site-foot">
   <span>2026 YEAR-END SCREENING</span>
   <span>2026 — 2027</span>
+  <p class="foot-credit">스틸컷은 각 영화사의 스틸을 이 비공개 연하장 페이지에서만 인용했습니다. (출처: TMDB · FilmGrab) · 영화 OST는 YouTube 임베드로 재생됩니다.</p>
 </footer>
 
 <!-- ─────────── ALL SCENES MODAL ─────────── -->
@@ -238,7 +262,7 @@
     <div class="modal-head">
       <div>
         <p class="modal-overline">ALL SCENES — 2026 YEAR-END LETTER</p>
-        <h2 class="modal-title" id="modalTitle">열다섯 편의 장면</h2>
+        <h2 class="modal-title" id="modalTitle">모든 장면</h2>
       </div>
       <button class="modal-close" id="modalClose" type="button">CLOSE ×</button>
     </div>
@@ -254,6 +278,7 @@
   </span>
 </div>
 
+<script src="vendor/html2canvas.min.js"></script>
 <script src="quotes.js"></script>
 <script src="app.js"></script>
 </body>

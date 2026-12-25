@@ -1,6 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════
    2026 YEAR-END LETTER — app.js
-   · 봉투(프로그램 슬리브) → 두구두구 → 편지 카드 (15편 랜덤)
+   · 봉투(프로그램 슬리브) → 두구두구 → 편지 카드 (랜덤)
+   · 카드 = 영화 명대사 · 스틸컷 · 감독/소개 · 서영 서명
+   · OST BGM — YouTube IFrame Player API (숨값 플레이어, 볼륨 낮게 루프)
+   · 카드 저장 — html2canvas로 연하장 카드 전체를 JPG로 저장
    · 2026 Special Thanks — 실시간 롤링 엔딩 크레딧 + 이름 올리기
    · 크레딧 저장: 기본은 localStorage, SHEET_ENDPOINT를 채우면
      Google Apps Script(구글 시트)와 모든 기기에서 공유됩니다.
@@ -47,6 +50,7 @@
   const Sound = (function () {
     let ctx = null, master = null, noise = null;
     let enabled = true;
+    let ambient = null;
     try { enabled = localStorage.getItem(LS_SOUND) !== 'off'; } catch (_) {}
 
     function build() {
@@ -126,16 +130,170 @@
         o.stop(t + (short ? 0.55 : 1.12)); o2.stop(t + (short ? 0.55 : 1.12));
       });
     }
+    // 유튜브 임베드가 불가능한 영화에만 조용한 합성음을 유지하는 폴백
+    function stopAmbient() {
+      if (!ambient) return;
+      const a = ambient; ambient = null;
+      try {
+        if (ctx) {
+          a.g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.2);
+          a.oscs.forEach(function (o) { try { o.stop(ctx.currentTime + 0.8); } catch (_) {} });
+        }
+      } catch (_) {}
+    }
+    function setAmbient(on) {
+      if (!on || !enabled) { stopAmbient(); return; }
+      if (ambient) return;
+      if (!build()) return;
+      try {
+        if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, ctx.currentTime);
+        g.gain.setTargetAtTime(0.03, ctx.currentTime, 1.2);
+        const oscs = [];
+        [196, 294, 392].forEach(function (f, i) {
+          const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+          const og = ctx.createGain(); og.gain.value = i === 0 ? 0.5 : (i === 1 ? 0.28 : 0.14);
+          o.connect(og); og.connect(g); o.start(); oscs.push(o);
+        });
+        g.connect(master);
+        ambient = { g: g, oscs: oscs };
+      } catch (_) {}
+    }
     return {
       isEnabled: function () { return enabled; },
       unlock: unlock,
       setEnabled: function (v) {
         enabled = !!v;
         try { localStorage.setItem(LS_SOUND, enabled ? 'on' : 'off'); } catch (_) {}
-        if (enabled) unlock();
+        if (enabled) unlock(); else stopAmbient();
       },
       drumroll: drumroll,
-      chime: chime
+      chime: chime,
+      setAmbient: setAmbient
+    };
+  })();
+
+  /* ── OST BGM (YouTube IFrame Player API) ───────────────────────── */
+  const YtBgm = (function () {
+    const VOL = 26; // 0–100, 배경처럼 낮게
+    let player = null, ready = false, apiLoading = false, apiReady = false, apiFailed = false;
+    let wantId = null, unlocked = false, enabled = true;
+    let fadeTimer = null;
+    const broken = Object.create(null);
+
+    function loadApi() {
+      if (apiReady || apiLoading || apiFailed) return;
+      if (window.YT && window.YT.Player) { apiReady = true; return; }
+      apiLoading = true;
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        apiReady = true; apiLoading = false;
+        if (unlocked && enabled && wantId && !player) createPlayer();
+        if (typeof prev === 'function') { try { prev(); } catch (_) {} }
+      };
+      try {
+        const s = document.createElement('script');
+        s.src = 'https://www.youtube.com/iframe_api';
+        s.async = true;
+        s.onerror = function () { apiLoading = false; apiFailed = true; };
+        document.head.appendChild(s);
+      } catch (_) { apiLoading = false; apiFailed = true; }
+    }
+
+    function stopFade() {
+      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+    }
+    function fadeIn() {
+      stopFade();
+      let v = 0;
+      try { player.setVolume(0); } catch (_) {}
+      fadeTimer = setInterval(function () {
+        v = Math.min(VOL, v + 2);
+        try { player.setVolume(v); } catch (_) {}
+        if (v >= VOL) stopFade();
+      }, 110);
+    }
+
+    function createPlayer() {
+      const host = document.getElementById('ytPlayer');
+      if (!host || !(window.YT && window.YT.Player)) return;
+      try {
+        const opts = {
+          width: '320', height: '180',
+          playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1, rel: 0, playsinline: 1 },
+          events: {
+            onReady: function () {
+              ready = true;
+              try { player.setVolume(0); } catch (_) {}
+              if (enabled && unlocked && wantId) {
+                if (broken[wantId]) { Sound.setAmbient(true); return; }
+                try {
+                  const cur = player.getVideoData ? player.getVideoData().video_id : '';
+                  if (cur === wantId) player.playVideo(); else player.loadVideoById(wantId);
+                } catch (_) {}
+              }
+            },
+            onStateChange: function (e) {
+              if (!player) return;
+              if (e && e.data === 1) { fadeIn(); }
+              else if (e && e.data === 0) { // ended → loop
+                try { player.seekTo(0, true); player.playVideo(); } catch (_) {}
+              }
+            },
+            onError: function () {
+              if (wantId) broken[wantId] = true;
+              stopFade();
+              try { if (player && player.stopVideo) player.stopVideo(); } catch (_) {}
+              if (enabled) Sound.setAmbient(true);
+            }
+          }
+        };
+        if (wantId) opts.videoId = wantId;
+        player = new window.YT.Player(host, opts);
+      } catch (_) { player = null; }
+    }
+
+    function stop() {
+      stopFade();
+      Sound.setAmbient(false);
+      try { if (player && player.pauseVideo) player.pauseVideo(); } catch (_) {}
+    }
+
+    function playFor(id) {
+      wantId = id || null;
+      if (!enabled || !unlocked) return;
+      if (!wantId) { stop(); return; }
+      if (broken[wantId]) { Sound.setAmbient(true); return; }
+      Sound.setAmbient(false);
+      loadApi();
+      if (apiFailed) { Sound.setAmbient(true); return; }
+      if (!apiReady || !(window.YT && window.YT.Player)) return; // API 로드 후 playFor/onReady가 이어 받음
+      if (!player) { createPlayer(); return; }
+      if (!ready) return;
+      try {
+        const cur = player.getVideoData ? player.getVideoData().video_id : '';
+        if (cur === wantId) player.playVideo();
+        else player.loadVideoById(wantId);
+      } catch (_) {}
+    }
+
+    return {
+      preload: loadApi,
+      unlock: function (quote) {
+        unlocked = true;
+        loadApi();
+        if (quote && quote.youtubeId) wantId = quote.youtubeId;
+        if (!enabled || !wantId) return;
+        if (apiReady && !player) createPlayer();
+      },
+      setEnabled: function (v) {
+        enabled = !!v;
+        if (enabled) { unlocked = true; if (wantId) playFor(wantId); }
+        else stop();
+      },
+      playFor: playFor,
+      currentId: function () { return wantId; }
     };
   })();
 
@@ -202,18 +360,19 @@
 
     // 인용문 (텍스트 노드로만 구성)
     const quoteEl = $('#quoteMain');
-    quoteEl.className = 'quote ' + (q.lang === 'en' ? 'q-en' : 'q-kr');
-    quoteEl.setAttribute('lang', q.lang === 'en' ? 'en' : 'ko');
+    const foreign = q.lang !== 'ko';
+    quoteEl.className = 'quote ' + (foreign ? (q.lang === 'ja' ? 'q-ja' : 'q-en') : 'q-kr');
+    quoteEl.setAttribute('lang', q.lang || 'ko');
     quoteEl.textContent = '';
     (q.quote || []).forEach(function (line, i) {
       if (i > 0) {
-        if (q.lang === 'ko') {
+        if (q.lang === 'en') {
+          quoteEl.appendChild(document.createTextNode(' ' + line));
+        } else {
           const sp = document.createElement('span');
           sp.className = 'q-line2';
           sp.textContent = line;
           quoteEl.appendChild(sp);
-        } else {
-          quoteEl.appendChild(document.createTextNode(' ' + line));
         }
       } else {
         quoteEl.appendChild(document.createTextNode(line));
@@ -222,7 +381,7 @@
 
     // 한국어 번역 (해외 영화만)
     const transWrap = $('#quoteTrans');
-    const hasTrans = q.lang === 'en' && Array.isArray(q.kr) && q.kr.length;
+    const hasTrans = foreign && Array.isArray(q.kr) && q.kr.length;
     transWrap.hidden = !hasTrans;
     if (hasTrans) $('#quoteTransText').textContent = q.kr.join(' ');
 
@@ -231,12 +390,31 @@
     $('#citeSub').textContent = [q.titleEn ? q.titleEn.toUpperCase() : '', String(q.year)]
       .filter(Boolean).join(' · ');
 
-    // 서영의 한마디
-    $('#noteMsg').textContent = q.note || '';
+    // 스틸컷
+    const stillImg = $('#stillImg');
+    if (stillImg) {
+      const src = q.still || '';
+      stillImg.alt = q.title + ' (스틸컷)';
+      const same = stillImg.getAttribute('src') === src;
+      if (!same) {
+        stillImg.classList.remove('is-loaded');
+        if (src) stillImg.setAttribute('src', src); else stillImg.removeAttribute('src');
+      }
+      if (src && same && stillImg.complete && stillImg.naturalWidth > 0) stillImg.classList.add('is-loaded');
+    }
+    const stillCredit = $('#stillCredit');
+    if (stillCredit) stillCredit.textContent = 'STILL — © ' + (q.stillSource === 'TMDB' ? 'TMDB' : 'FILMGRAB') + ' / 각 영화사';
+
+    // 영화 정보 (감독 · 소개)
+    $('#filmDir').textContent = q.director || '';
+    $('#filmInfoText').textContent = q.info || '';
 
     // 로더 메타
     const lm = $('#loaderMeta');
     if (lm) lm.textContent = 'REEL 26 · SCENE ' + pad2(index + 1) + ' / ' + TOTAL;
+
+    // OST BGM — 카드가 바뀌면 해당 영화 OST로 교체 (SOUND OFF면 무음 유지)
+    YtBgm.playFor(q.youtubeId || null);
 
     updateModalCurrent();
   }
@@ -306,8 +484,10 @@
     const sleeve = $('#sleeve');
     const cdCode = $('#cdCode');
     const cdText = $('#cdText');
+    const nextIdx = presetCard !== null ? presetCard : pickIndex(-1);
 
     Sound.unlock();
+    YtBgm.unlock(QUOTES[nextIdx]);
     opening.classList.add('is-suspense');
     sleeve.classList.add('is-drumming');
 
@@ -339,8 +519,7 @@
       flash();
 
       setTimeout(function () {
-        const idx = presetCard !== null ? presetCard : pickIndex(-1);
-        renderCard(idx);
+        renderCard(nextIdx);
         syncUrl();
         opened = true;
 
@@ -936,12 +1115,83 @@
     });
   }
 
+  /* ── 카드 JPG 저장 (html2canvas, 로컬 vendor) ───────────────── */
+  let jpgBusy = false;
+
+  function saveCardJpg() {
+    if (!opened || jpgBusy) return;
+    if (typeof window.html2canvas !== 'function') {
+      toast('SAVE UNAVAILABLE', '이미지 저장 기능을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
+      return;
+    }
+    const btn = $('#saveJpgBtn');
+    const label = btn ? btn.querySelector('span') : null;
+    const orig = label ? label.textContent : '';
+    const card = $('#letterCard');
+    const img = $('#stillImg');
+    jpgBusy = true;
+    if (btn) btn.disabled = true;
+    if (label) label.textContent = '카드를 저장하는 중…';
+
+    const ready = (async function () {
+      if (img && img.getAttribute('src')) {
+        try { if (img.decode) await img.decode(); } catch (_) {}
+        try { img.classList.add('is-loaded'); } catch (_) {}
+      }
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (_) {}
+      }
+    })();
+
+    ready.then(function () {
+      card.classList.add('is-capturing');
+      void card.offsetWidth;
+      const scale = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+      return window.html2canvas(card, {
+        backgroundColor: '#f2ede4',
+        scale: scale,
+        useCORS: true,
+        allowTaint: false,
+        logging: false
+      });
+    }).then(function (canvas) {
+      return new Promise(function (resolve, reject) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { reject(new Error('empty blob')); return; }
+          try {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '2026-year-end-letter_scene-' + pad2(currentIndex + 1) + '.jpg';
+            a.rel = 'noopener';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { try { URL.revokeObjectURL(url); } catch (_) {} }, 5000);
+            resolve(true);
+          } catch (e) { reject(e); }
+        }, 'image/jpeg', 0.92);
+      });
+    }).then(function () {
+      toast('SAVED · JPG', '이 카드를 JPG 이미지로 저장했어요.');
+    }).catch(function () {
+      toast('SAVE FAILED', '카드 저장에 실패했어요. 한 번 더 눌러 주세요.');
+    }).then(function () {
+      card.classList.remove('is-capturing');
+      jpgBusy = false;
+      if (btn) btn.disabled = false;
+      if (label) label.textContent = orig;
+    });
+  }
+
   function bindLetterActions() {
     $('#redrawBtn').addEventListener('click', function () {
       redrawTo(pickIndex(currentIndex));
     });
     $('#allQuotesBtn').addEventListener('click', openModal);
     $('#copyLinkBtn').addEventListener('click', copyShareLink);
+    const saveBtn = $('#saveJpgBtn');
+    if (saveBtn) saveBtn.addEventListener('click', saveCardJpg);
   }
 
   function bindSound() {
@@ -954,11 +1204,45 @@
       label.textContent = on ? 'SOUND · ON' : 'SOUND · OFF';
     }
     btn.addEventListener('click', function () {
-      Sound.setEnabled(!Sound.isEnabled());
+      const next = !Sound.isEnabled();
+      Sound.setEnabled(next);
+      YtBgm.setEnabled(next);
       paint();
-      if (Sound.isEnabled()) Sound.chime(true);
+      if (next) Sound.chime(true);
     });
     paint();
+  }
+
+  /* ── 전체 편수 라벨 (quotes.js 기준 자동) ──────────────────── */
+  function koreanNumber(n) {
+    const one = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉'];
+    const ten = ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔'];
+    if (n === 0) return '0';
+    if (n < 10) return one[n];
+    const t = Math.floor(n / 10), o = n % 10;
+    if (t === 1) return '열' + one[o];
+    return (ten[t] || String(t)) + one[o];
+  }
+
+  function applyTotalLabels() {
+    const nn = pad2(TOTAL);
+    const hs = $('#heroScenes'); if (hs) hs.textContent = 'SCENE 01–' + nn;
+    const sn = $('#sleeveNo'); if (sn) sn.textContent = 'NO. 001 / 0' + nn;
+    const om = $('#openMeta'); if (om) om.textContent = '2.39 : 1 · SCENE 01–' + nn + ' · 24 FPS';
+    const mt = $('#modalTitle'); if (mt) mt.textContent = koreanNumber(TOTAL) + ' 편의 장면';
+    const cc = $('#cardCounter'); if (cc) cc.textContent = 'SCENE 01 / ' + nn;
+    const cf = $('#cardFootScene'); if (cf) cf.textContent = 'SCENE 01 / ' + nn;
+  }
+
+  function bindStill() {
+    const img = $('#stillImg');
+    if (!img) return;
+    img.addEventListener('load', function () {
+      img.classList.add('is-loaded');
+    });
+    img.addEventListener('error', function () {
+      img.classList.remove('is-loaded');
+    });
   }
 
   /* ── INIT ─────────────────────────────────────────────────── */
@@ -968,12 +1252,15 @@
       return;
     }
     applyPersonalization();
+    applyTotalLabels();
     buildPips();
     buildModal();
     bindOpening();
     bindLetterActions();
     bindModal();
     bindSound();
+    bindStill();
+    YtBgm.preload();
 
     Roll.init();
     refreshCredits();
