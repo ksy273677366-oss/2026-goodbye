@@ -5,19 +5,17 @@
 <title>QA · mobile 390</title>
 <style>
 html,body{margin:0;background:#1b1b1d}
-.row{display:flex;gap:22px;padding:18px;align-items:flex-start;flex-wrap:wrap}
+.row{display:flex;gap:22px;padding:18px;align-items:flex-start}
 iframe{border:1px solid #3a3a3d;background:#0c0c0d;display:block}
 </style>
 </head>
 <body>
 <div class="row">
-<iframe id="m02" src="./index.html?card=2&v=13" width="390" height="844"></iframe>
-<iframe id="m03" src="./index.html?card=3&v=13" width="390" height="844"></iframe>
-<iframe id="m06" src="./index.html?card=6&v=13" width="390" height="844"></iframe>
-<iframe id="m09" src="./index.html?card=9&v=13" width="390" height="844"></iframe>
-<iframe id="m13" src="./index.html?card=13&v=13" width="390" height="844"></iframe>
-<iframe id="m16" src="./index.html?card=16&v=13" width="390" height="844"></iframe>
+<iframe id="m" src="./index.html?card=2&v=13" width="390" height="844"></iframe>
 <iframe id="mcr" src="./index.html?v=13#credits" width="390" height="844"></iframe>
 </div>
+<script>
+try { var c = new URLSearchParams(location.search).get('c'); if (c) document.getElementById('m').src = './index.html?card=' + c + '&v=13'; } catch (e) {}
+</script>
 </body>
 </html>
