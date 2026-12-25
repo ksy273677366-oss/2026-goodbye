@@ -236,13 +236,17 @@
             },
             onStateChange: function (e) {
               if (!player) return;
+              const host = document.getElementById('ytHost');
+              if (host && e) host.dataset.ytState = String(e.data);
               if (e && e.data === 1) { fadeIn(); }
               else if (e && e.data === 0) { // ended → loop
                 try { player.seekTo(0, true); player.playVideo(); } catch (_) {}
               }
             },
-            onError: function () {
+            onError: function (e) {
               if (wantId) broken[wantId] = true;
+              const host = document.getElementById('ytHost');
+              if (host) host.dataset.ytState = 'error:' + (e && e.data != null ? e.data : '?');
               stopFade();
               try { if (player && player.stopVideo) player.stopVideo(); } catch (_) {}
               if (enabled) Sound.setAmbient(true);
@@ -250,6 +254,7 @@
           }
         };
         if (wantId) opts.videoId = wantId;
+        host.dataset.ytVideo = wantId || '';
         player = new window.YT.Player(host, opts);
       } catch (_) { player = null; }
     }
@@ -262,6 +267,8 @@
 
     function playFor(id) {
       wantId = id || null;
+      const host = document.getElementById('ytHost');
+      if (host) host.dataset.ytVideo = wantId || '';
       if (!enabled || !unlocked) return;
       if (!wantId) { stop(); return; }
       if (broken[wantId]) { Sound.setAmbient(true); return; }
