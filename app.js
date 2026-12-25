@@ -532,14 +532,10 @@
     quoteEl.textContent = '';
     (q.quote || []).forEach(function (line, i) {
       if (i > 0) {
-        if (q.lang === 'en') {
-          quoteEl.appendChild(document.createTextNode(' ' + line));
-        } else {
-          const sp = document.createElement('span');
-          sp.className = 'q-line2';
-          sp.textContent = line;
-          quoteEl.appendChild(sp);
-        }
+        const sp = document.createElement('span');
+        sp.className = 'q-line2';
+        sp.textContent = line;
+        quoteEl.appendChild(sp);
       } else {
         quoteEl.appendChild(document.createTextNode(line));
       }
@@ -549,7 +545,16 @@
     const transWrap = $('#quoteTrans');
     const hasTrans = foreign && Array.isArray(q.kr) && q.kr.length;
     transWrap.hidden = !hasTrans;
-    if (hasTrans) $('#quoteTransText').textContent = q.kr.join(' ');
+    if (hasTrans) {
+      const transEl = $('#quoteTransText');
+      transEl.textContent = '';
+      q.kr.forEach(function (line) {
+        const sp = document.createElement('span');
+        sp.className = 'q-trans-line';
+        sp.textContent = line;
+        transEl.appendChild(sp);
+      });
+    }
 
     // 출처
     $('#citeTitle').textContent = q.title;

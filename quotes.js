@@ -32,8 +32,14 @@ window.YEAR_END_QUOTES = [
     titleEn: 'About Time',
     year: 2013,
     lang: 'en',
-    quote: ["We're all travelling through time together every day of our lives. All we can do is do our best to relish this remarkable ride."],
-    kr: ['우리는 모두 매일 함께 시간 여행을 하고 있어. 우리가 할 수 있는 건 이 멋진 여행을 최선을 다해 즐기는 것뿐이야.'],
+    quote: [
+      "We're all travelling through time together every day of our lives.",
+      'All we can do is do our best to relish this remarkable ride.'
+    ],
+    kr: [
+      '우리는 모두 매일 함께 시간 여행을 하고 있어.',
+      '우리가 할 수 있는 건 이 멋진 여행을 최선을 다해 즐기는 것뿐이야.'
+    ],
     director: '리처드 커티스',
     info: '시간을 되돌릴 수 있는 아들에게 아버지가 가르쳐 준 건, 하루를 다시 사는 법이었다. 가족과 사랑에 대한 이야기.',
     youtubeId: 'B2KKcjSOBmk',
@@ -60,8 +66,16 @@ window.YEAR_END_QUOTES = [
     titleEn: 'The Perks of Being a Wallflower',
     year: 2012,
     lang: 'en',
-    quote: ["We didn't talk about anything heavy or light. We were just there together. And that was enough."],
-    kr: ['거창하거나 가벼운 얘기를 나눈 건 아니야. 그냥 거기 함께 있었을 뿐인데, 그걸로 충분했어.'],
+    quote: [
+      "We didn't talk about anything heavy or light.",
+      'We were just there together.',
+      'And that was enough.'
+    ],
+    kr: [
+      '거창하거나 가벼운 얘기를 나눈 건 아니야.',
+      '그냥 거기 함께 있었을 뿐인데,',
+      '그걸로 충분했어.'
+    ],
     director: '스티븐 크보스키',
     info: '첫사랑과 상처를 안고 고등학교를 지나는 찰리의 성장기. 터널을 지나던 밤, 찰리는 세상과 하나가 된다.',
     youtubeId: '44FId4BpMx0',
@@ -88,7 +102,7 @@ window.YEAR_END_QUOTES = [
     titleEn: 'Space Sweepers',
     year: 2021,
     lang: 'ko',
-    quote: ['그동안 정말 고마웠다. 나도 너희들과 함께해서 행복했다.'],
+    quote: ['그동안 정말 고마웠다.', '나도 너희들과 함께해서 행복했다.'],
     kr: null,
     director: '조성희',
     info: '2092년, 우주 쓰레기 수거선 승리호의 선원들이 마지막 임무에 뛰어든다. 낡은 배처럼 투박하고 따뜻한 팀.',
@@ -162,7 +176,10 @@ window.YEAR_END_QUOTES = [
     titleEn: 'Little Forest',
     year: 2018,
     lang: 'ko',
-    quote: ['혜원이가 힘들 때마다 이곳의 흙냄새와 바람과 햇볕을 기억한다면, 언제든 다시 털고 일어날 수 있을 거라는 걸 엄마는 믿어.'],
+    quote: [
+      '혜원이가 힘들 때마다 이곳의 흙냄새와 바람과 햇볕을 기억한다면,',
+      '언제든 다시 털고 일어날 수 있을 거라는 걸 엄마는 믿어.'
+    ],
     kr: null,
     director: '임순례',
     info: '지친 도시 생활을 뒤로하고 고향에 돌아온 혜원이 사계절을 지내며 밥을 짓는다. 엄마의 편지와 오랜 친구들.',
@@ -194,7 +211,11 @@ window.YEAR_END_QUOTES = [
     titleEn: 'In the Mood for Love',
     year: 2000,
     lang: 'ko',
-    quote: ['옛날에는 남에게 말 못 할 비밀이 있으면 산에 올라가 나무를 찾고, 그 나무에 구멍을 뚫어 비밀을 속삭인 다음 흙으로 덮었대. 그리고 그 비밀을 영원히 거기 두는 거야.'],
+    quote: [
+      '옛날에는 남에게 말 못 할 비밀이 있으면 산에 올라가 나무를 찾고,',
+      '그 나무에 구멍을 뚫어 비밀을 속삭인 다음 흙으로 덮었대.',
+      '그리고 그 비밀을 영원히 거기 두는 거야.'
+    ],
     kr: null,
     director: '왕가위',
     info: '1962년 홍콩. 이웃집에 이사 온 주 씨와 수 부인은 서로의 배우자가 품은 마음을 알게 된다. 닿을 듯 닿지 않는 사랑.',
@@ -334,8 +355,18 @@ window.YEAR_END_QUOTES = [
     titleEn: 'Soul',
     year: 2020,
     lang: 'en',
-    quote: ["I heard this story about a fish. He swims up to this older fish and says, 'I'm trying to find this thing they call the ocean.' 'The ocean?' says the older fish. 'That's what you're in right now.' 'This?' says the young fish. 'This is water. What I want is the ocean.'"],
-    kr: ['물고기 이야기를 들었어. 어떤 물고기가 늙은 물고기에게 말했대. “바다를 찾고 있어요.” “바다?” 늙은 물고기가 말했어. “지금 네가 있는 곳이 바로 바다야.” “이게요?” 어린 물고기가 말했어. “이건 물이잖아요. 내가 찾는 건 바다라고요.”'],
+    quote: [
+      "I heard this story about a fish.",
+      "He swims up to this older fish and says, 'I'm trying to find this thing they call the ocean.'",
+      "'The ocean?' says the older fish. 'That's what you're in right now.'",
+      "'This?' says the young fish. 'This is water. What I want is the ocean.'"
+    ],
+    kr: [
+      '물고기 이야기를 들었어.',
+      '어린 물고기가 늙은 물고기에게 말했대. “바다를 찾고 있어요.”',
+      '“바다?” 늙은 물고기가 말했어. “지금 네가 있는 곳이 바로 바다야.”',
+      '“이게요?” 어린 물고기가 말했어. “이건 물이잖아요. 내가 찾는 건 바다라고요.”'
+    ],
     director: '피트 닥터',
     info: '재즈 피아니스트 조 가드너가 지구로 돌아가는 길에 만난 영혼 22. 살아 있다는 것의 ‘스파크’를 묻는 이야기.',
     youtubeId: 'zNXY1av-NUE',
@@ -362,8 +393,15 @@ window.YEAR_END_QUOTES = [
     titleEn: 'Flipped',
     year: 2010,
     lang: 'en',
-    quote: ["Some of us get dipped in flat, some in satin, some in gloss. But every once in a while you find someone who's iridescent, and when you do, nothing will ever compare."],
-    kr: ['어떤 사람은 무광으로, 어떤 사람은 새틴으로, 어떤 사람은 광택으로 태어나지. 하지만 가끔은 무지갯빛인 사람을 만나게 돼. 그런 사람을 만나면, 그 무엇과도 비교할 수 없어.'],
+    quote: [
+      'Some of us get dipped in flat, some in satin, some in gloss.',
+      "But every once in a while you find someone who's iridescent, and when you do, nothing will ever compare."
+    ],
+    kr: [
+      '어떤 사람은 무광으로, 어떤 사람은 새틴으로, 어떤 사람은 광택으로 태어나지.',
+      '하지만 가끔은 무지갯빛인 사람을 만나게 돼.',
+      '그런 사람을 만나면, 그 무엇과도 비교할 수 없어.'
+    ],
     director: '롭 라이너',
     info: '어릴 때부터 브라이스에게 마음을 뺏긴 줄리와, 그런 줄리를 모르고 지내던 브라이스. 첫사랑의 시선이 뒤바뀐다.',
     youtubeId: '-M6GLkA4MMY',
@@ -404,8 +442,16 @@ window.YEAR_END_QUOTES = [
     titleEn: 'Coco',
     year: 2017,
     lang: 'en',
-    quote: ["Remember me, though I have to say goodbye. Remember me, don't let it make you cry. For even if I'm far away, I hold you in my heart."],
-    kr: ['기억해 줘, 작별 인사를 해야 하지만. 기억해 줘, 울지 않아도 돼. 멀리 떨어져 있어도, 널 내 마음에 담아둘게.'],
+    quote: [
+      'Remember me, though I have to say goodbye.',
+      "Remember me, don't let it make you cry.",
+      "For even if I'm far away, I hold you in my heart."
+    ],
+    kr: [
+      '기억해 줘, 작별 인사를 해야 하지만.',
+      '기억해 줘, 울지 않아도 돼.',
+      '멀리 떨어져 있어도, 널 내 마음에 담아둘게.'
+    ],
     director: '리 언크리치',
     info: '음악을 금지한 가족 사이에서 기타를 터치다 죽은 자들의 나라로 건너간 소년 미겔. 가족과 기억의 이야기.',
     youtubeId: 'A0azOIk0Kvg',
@@ -418,8 +464,14 @@ window.YEAR_END_QUOTES = [
     titleEn: 'Forrest Gump',
     year: 1994,
     lang: 'en',
-    quote: ["My mama always said you've got to put the past behind you before you can move on."],
-    kr: ['우리 엄마는 늘 말했지. 앞으로 나아가려면 과거는 뒤에 두어야 한다고.'],
+    quote: [
+      "My mama always said",
+      "you've got to put the past behind you before you can move on."
+    ],
+    kr: [
+      '우리 엄마는 늘 말했지.',
+      '앞으로 나아가려면 과거는 뒤에 두어야 한다고.'
+    ],
     director: '로버트 저메키스',
     info: '앨라배마의 순수한 청년 포레스트가 미국 현대사를 뚫고 달린다. 사랑과 상실, 그리고 앞으로 나아가는 법.',
     youtubeId: '2XHwX_BVzcM',
@@ -432,8 +484,14 @@ window.YEAR_END_QUOTES = [
     titleEn: 'Big Fish',
     year: 2003,
     lang: 'en',
-    quote: ["The strange thing is, there's not a sad face to be found. Everyone is just so glad to see you, and send you off right."],
-    kr: ['이상한 건, 슬픈 얼굴이 하나도 없다는 거야. 모두들 너를 만나서, 제대로 배웅해 주게 돼서 기뻐하고 있어.'],
+    quote: [
+      "The strange thing is, there's not a sad face to be found.",
+      'Everyone is just so glad to see you, and send you off right.'
+    ],
+    kr: [
+      '이상한 건, 슬픈 얼굴이 하나도 없다는 거야.',
+      '모두들 너를 만나서, 제대로 배웅해 주게 돼서 기뻐하고 있어.'
+    ],
     director: '팀 버튼',
     info: '병상의 아버지가 남긴 거짓말 같은 이야기들을, 아들이 마지막에 이어 쓴다. 노란 수선화 밭의 전설.',
     youtubeId: '__1JdQQ0Zso',
@@ -460,8 +518,16 @@ window.YEAR_END_QUOTES = [
     titleEn: 'Cast Away',
     year: 2000,
     lang: 'en',
-    quote: ['I know what I have to do now. I gotta keep breathing. Because tomorrow, the sun will rise. Who knows what the tide could bring?'],
-    kr: ['이제 내가 뭘 해야 하는지 알아. 계속 숨을 쉬어야 해. 내일이면 해가 다시 뜰 테니까. 밀물이 무엇을 가져올지 누가 알겠어?'],
+    quote: [
+      'I know what I have to do now. I gotta keep breathing.',
+      'Because tomorrow, the sun will rise.',
+      'Who knows what the tide could bring?'
+    ],
+    kr: [
+      '이제 내가 뭘 해야 하는지 알아. 계속 숨을 쉬어야 해.',
+      '내일이면 해가 다시 뜰 테니까.',
+      '밀물이 무엇을 가져올지 누가 알겠어?'
+    ],
     director: '로버트 저메키스',
     info: '화물기 추락으로 무인도에 홀로 남은 페덱스 직원 척. 시간을 붙잡으려 애쓰던 남자가 바다에게 다시 살아갈 이유를 배운다.',
     youtubeId: 'fMoFmICrISE',
@@ -474,8 +540,16 @@ window.YEAR_END_QUOTES = [
     titleEn: "New Year's Eve",
     year: 2011,
     lang: 'en',
-    quote: ["That's what New Year's is all about. Getting another chance. A chance to forgive. To do better, to do more, to give more, to love more."],
-    kr: ['그게 바로 새해의 의미예요. 다시 한 번 기회를 얻는 것. 용서하고, 더 잘하고, 더 베풀고, 더 사랑할 수 있는 기회요.'],
+    quote: [
+      "That's what New Year's is all about.",
+      'Getting another chance. A chance to forgive.',
+      'To do better, to do more, to give more, to love more.'
+    ],
+    kr: [
+      '그게 바로 새해의 의미예요.',
+      '다시 한 번 기회를 얻는 것. 용서하고,',
+      '더 잘하고, 더 베풀고, 더 사랑할 수 있는 기회요.'
+    ],
     director: '게리 마셜',
     info: '새해 전야의 뉴욕, 타임스퀘어의 볼 드롭을 앞두고 저마다의 사연을 안은 사람들이 한 해의 마지막 밤을 함께 보낸다.',
     youtubeId: 'En4ghDgfP6M',

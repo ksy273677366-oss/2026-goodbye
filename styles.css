@@ -537,25 +537,27 @@ main{position:relative;z-index:3}
 .quote.q-en{
   font-family:var(--serif);font-style:italic;font-weight:400;
   font-size:clamp(25px,6.8vw,32px);
-  line-height:1.2;letter-spacing:-.005em;
+  line-height:1.22;letter-spacing:-.005em;
   text-wrap:pretty;
 }
+.quote.q-en .q-line2{display:block;margin-top:.22em}
 @media (min-width:720px){
-  .quote.q-en{font-size:34px;line-height:1.18}
+  .quote.q-en{font-size:34px;line-height:1.2}
 }
 .quote.q-kr{
   font-family:var(--kr);font-weight:400;
   font-size:clamp(18.5px,5.1vw,21.5px);
   line-height:1.68;letter-spacing:-.01em;
+  word-break:keep-all;overflow-wrap:break-word;
   text-wrap:pretty;
 }
-.quote.q-kr .q-line2{display:block;color:var(--ink-2)}
+.quote.q-kr .q-line2{display:block;margin-top:.24em;color:var(--ink-2)}
 .quote.q-ja{
   font-family:var(--kr);font-weight:400;
   font-size:clamp(20px,5.4vw,24px);
   line-height:1.72;letter-spacing:0;
 }
-.quote.q-ja .q-line2{display:block}
+.quote.q-ja .q-line2{display:block;margin-top:.18em}
 
 .q-trans{
   margin:18px 0 0;
@@ -569,9 +571,13 @@ main{position:relative;z-index:3}
 }
 .q-trans-text{
   margin:0;
-  font-family:var(--kr);font-size:14.5px;line-height:1.82;color:var(--ink-2);
+  font-family:var(--kr);font-size:14.5px;line-height:1.78;color:var(--ink-2);
   letter-spacing:-.005em;
+  word-break:keep-all;overflow-wrap:break-word;
+  text-wrap:pretty;
 }
+.q-trans-line{display:block}
+.q-trans-line + .q-trans-line{margin-top:.28em}
 .q-cite{
   margin-top:17px;
   display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;
