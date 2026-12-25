@@ -542,9 +542,6 @@
         '<p class="credit-role">SPECIAL THANKS TO</p>' +
         '<div class="credit-entries">' + thanks + '</div>' +
       '</div>',
-      creditBlock('ORIGINAL SOUNDTRACK', '올해 자주 듣던 노래들'),
-      creditBlock('PRODUCED BY', '함께해 준 마음들'),
-      creditBlock('DISTRIBUTED BY', '2026 → 2027'),
       '<div class="credit-block credit-end">' +
         '<p class="credit-role">THE END</p>' +
         '<p class="see">See you in 2027.</p>' +
