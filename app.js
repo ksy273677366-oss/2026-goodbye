@@ -178,7 +178,7 @@
   const YtBgm = (function () {
     const VOL = 26; // 0–100, 배경처럼 낮게
     let player = null, ready = false, apiLoading = false, apiReady = false, apiFailed = false;
-    let wantId = null, unlocked = false, enabled = true;
+    let wantId = null, unlocked = false, enabled = true, shouldPlay = false;
     let fadeTimer = null;
     const broken = Object.create(null);
 
@@ -230,7 +230,8 @@
                 if (broken[wantId]) { Sound.setAmbient(true); return; }
                 try {
                   const cur = player.getVideoData ? player.getVideoData().video_id : '';
-                  if (cur === wantId) player.playVideo(); else player.loadVideoById(wantId);
+                  if (cur === wantId) player.playVideo();
+                  else { player.loadVideoById(wantId); player.playVideo(); }
                 } catch (_) {}
               }
             },
@@ -241,9 +242,13 @@
               if (e && e.data === 1) { fadeIn(); }
               else if (e && e.data === 0) { // ended → loop
                 try { player.seekTo(0, true); player.playVideo(); } catch (_) {}
+              } else if (e && (e.data === 5 || e.data === -1 || e.data === 2) && shouldPlay && enabled && unlocked) {
+                // autoplay:0으로 만든 플레이어는 loadVideoById 후 큐 상태에 머무를 수 있어 한 번 더 재생을 건다
+                try { player.playVideo(); } catch (_) {}
               }
             },
             onError: function (e) {
+              shouldPlay = false;
               if (wantId) broken[wantId] = true;
               const host = document.getElementById('ytHost');
               if (host) host.dataset.ytState = 'error:' + (e && e.data != null ? e.data : '?');
@@ -260,6 +265,7 @@
     }
 
     function stop() {
+      shouldPlay = false;
       stopFade();
       Sound.setAmbient(false);
       try { if (player && player.pauseVideo) player.pauseVideo(); } catch (_) {}
@@ -271,7 +277,8 @@
       if (host) host.dataset.ytVideo = wantId || '';
       if (!enabled || !unlocked) return;
       if (!wantId) { stop(); return; }
-      if (broken[wantId]) { Sound.setAmbient(true); return; }
+      if (broken[wantId]) { shouldPlay = false; Sound.setAmbient(true); return; }
+      shouldPlay = true;
       Sound.setAmbient(false);
       loadApi();
       if (apiFailed) { Sound.setAmbient(true); return; }
@@ -281,7 +288,7 @@
       try {
         const cur = player.getVideoData ? player.getVideoData().video_id : '';
         if (cur === wantId) player.playVideo();
-        else player.loadVideoById(wantId);
+        else { player.loadVideoById(wantId); player.playVideo(); }
       } catch (_) {}
     }
 
