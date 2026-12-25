@@ -347,6 +347,72 @@
     };
   })();
 
+  /* ── OPENING BGM (로컬 <audio loop> — 광고 없음, 자동재생 막히면 첫 제스처에 시작) ── */
+  const OpeningBgm = (function () {
+    const el = document.getElementById('openingAudio');
+    const VOL = 0.28;
+    const EVENTS = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll', 'click'];
+    let enabled = true;
+    let finished = false; // 카드로 넘어간 뒤에는 다시 재생하지 않는다
+    let armed = false;
+
+    function tryPlay() {
+      if (!el || finished || !enabled) return;
+      try {
+        if (el.volume !== VOL) el.volume = VOL;
+        const p = el.play();
+        if (p && p.catch) p.catch(function () {});
+      } catch (_) {}
+    }
+    function onGesture() {
+      if (finished || !enabled) return;
+      tryPlay();
+      if (el && !el.paused) disarm();
+    }
+    function arm() {
+      if (armed) return;
+      armed = true;
+      EVENTS.forEach(function (ev) { window.addEventListener(ev, onGesture, { capture: true, passive: true }); });
+    }
+    function disarm() {
+      if (!armed) return;
+      armed = false;
+      EVENTS.forEach(function (ev) { window.removeEventListener(ev, onGesture, true); });
+    }
+    function fadeOutAndStop() {
+      finished = true;
+      disarm();
+      if (!el) return;
+      const start = el.volume;
+      const nowFn = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+      const t0 = nowFn();
+      (function step() {
+        const t = Math.min(1, (nowFn() - t0) / 500);
+        try { el.volume = Math.max(0, start * (1 - t)); } catch (_) {}
+        if (t < 1) { setTimeout(step, 40); }
+        else { try { el.pause(); } catch (_) {} }
+      })();
+    }
+    function stopNow() {
+      finished = true;
+      disarm();
+      try { if (el) el.pause(); } catch (_) {}
+    }
+    function setEnabled(v) {
+      enabled = !!v;
+      if (!enabled) { try { if (el) el.pause(); } catch (_) {} }
+      else if (!finished) tryPlay();
+    }
+    function init() {
+      if (!el) return;
+      enabled = Sound.isEnabled();
+      try { el.volume = VOL; } catch (_) {}
+      tryPlay(); // 자동재생 시도 — 막히면 아래 첫 제스처 리스너가 이어 받는다
+      if (el.paused) arm();
+    }
+    return { init: init, setEnabled: setEnabled, fadeOutAndStop: fadeOutAndStop, stopNow: stopNow, tryPlay: tryPlay };
+  })();
+
   /* ── TOAST ────────────────────────────────────────────────── */
   let toastTimer = null;
   function toast(mono, kr) {
@@ -453,7 +519,7 @@
       if (src && same && stillImg.complete && stillImg.naturalWidth > 0) stillImg.classList.add('is-loaded');
     }
     const stillCredit = $('#stillCredit');
-    if (stillCredit) stillCredit.textContent = 'STILL — © ' + (q.stillSource === 'TMDB' ? 'TMDB' : 'FILMGRAB') + ' / 각 영화사';
+    if (stillCredit) stillCredit.textContent = 'STILL — © ' + (q.stillSource === 'TMDB' ? 'TMDB' : (q.stillSource === 'KMDb' ? 'KMDb' : 'FILMGRAB')) + ' / 각 영화사';
 
     // 영화 정보 (감독 · 소개)
     $('#filmDir').textContent = q.director || '';
@@ -536,6 +602,7 @@
     const cdText = $('#cdText');
     const nextIdx = presetCard !== null ? presetCard : pickIndex(-1);
 
+    OpeningBgm.fadeOutAndStop();
     Sound.unlock();
     YtBgm.unlock(QUOTES[nextIdx]);
     opening.classList.add('is-suspense');
@@ -1203,10 +1270,13 @@
       for (let i = 0; i < dropIds.length; i++) dropIds[i].removeAttribute('id');
       const host = document.createElement('div');
       host.className = 'capture-host';
-      host.style.cssText = 'position:fixed;left:0;top:0;width:' + card.offsetWidth + 'px;z-index:2147483647;pointer-events:none;clip-path:inset(100%);-webkit-clip-path:inset(100%);';
+      host.style.cssText = 'position:fixed;left:0;top:0;width:540px;z-index:2147483647;pointer-events:none;clip-path:inset(100%);-webkit-clip-path:inset(100%);';
       host.appendChild(clone);
       document.body.appendChild(host);
-      const scale = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+      // 1080×1920(인스타 스토리 9:16) 안에 다 들어가도록 — 넘치면 단계적으로 타이트하게
+      if (clone.scrollHeight > clone.clientHeight + 1) clone.classList.add('cap-tight-1');
+      if (clone.scrollHeight > clone.clientHeight + 1) clone.classList.add('cap-tight-2');
+      const scale = 1080 / clone.offsetWidth;
       return window.html2canvas(clone, {
         backgroundColor: '#f2ede4',
         scale: scale,
@@ -1272,6 +1342,7 @@
       const next = !Sound.isEnabled();
       Sound.setEnabled(next);
       YtBgm.setEnabled(next);
+      OpeningBgm.setEnabled(next);
       paint();
       if (next) Sound.chime(true);
     });
@@ -1326,6 +1397,7 @@
     bindSound();
     bindStill();
     YtBgm.preload();
+    OpeningBgm.init();
 
     Roll.init();
     refreshCredits();

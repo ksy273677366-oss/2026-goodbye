@@ -52,7 +52,7 @@ window.YEAR_END_QUOTES = [
     info: '외로운 편지 대필 작가 테오도어가 운영체제 사만다와 사랑에 빠진다. 사랑과 상실을 조용히 묻는 SF.',
     youtubeId: '5TuF73ciDos',
     still: 'stills/03.jpg',
-    stillSource: 'FilmGrab'
+    stillSource: 'TMDB'
   },
   {
     id: 4,
@@ -136,7 +136,7 @@ window.YEAR_END_QUOTES = [
     info: '산에서 벌어진 추락사를 조사하는 형사 해준과 피해자의 아내 서래. 수사와 마음 사이에서 흔들리는 두 사람.',
     youtubeId: 'PAKzo_k_cp8',
     still: 'stills/09.jpg',
-    stillSource: 'FilmGrab'
+    stillSource: 'KMDb'
   },
   {
     id: 10,
@@ -268,7 +268,7 @@ window.YEAR_END_QUOTES = [
     kr: ['찾아보려고 하면, 사랑은 사실 어디에나 있다는 느낌이 들 거예요.'],
     director: '리처드 커티스',
     info: '크리스마스가 다가오는 런던의 열 가닥 사랑 이야기. 공항에 내리는 사람들을 보며 나누는 첫 독백.',
-    youtubeId: 'HcuzRep3O5w',
+    youtubeId: 'lB8AQt0zTMw',
     still: 'stills/18.jpg',
     stillSource: 'TMDB'
   },
@@ -324,7 +324,7 @@ window.YEAR_END_QUOTES = [
     kr: ['꿈꾸는 바보들에게 건배. 미친 것처럼 보일지라도.'],
     director: '데이미언 셔젤',
     info: '할리우드에서 꿈을 좇는 재즈 피아니스트 세바스찬과 배우 지망생 미아. 별빛 아래 이어지는 사랑과 선택.',
-    youtubeId: 'XCf_kdmmVNE',
+    youtubeId: 'GTWqwSNQCcg',
     still: 'stills/22.jpg',
     stillSource: 'FilmGrab'
   },
@@ -394,7 +394,7 @@ window.YEAR_END_QUOTES = [
     kr: ['보세요, 한때 인류라 불리던 이 야만적인 도살장에도 아직 문명의 희미한 빛은 남아 있답니다.'],
     director: '웨스 앤더슨',
     info: '전설적인 호텔 지배인 무스타파와 로비 보이 제로의 유산과 모험. 화려한 색채와 시적인 유머.',
-    youtubeId: 'duPMC7IEcFE',
+    youtubeId: '3bF0WciTZzg',
     still: 'stills/27.jpg',
     stillSource: 'FilmGrab'
   },
