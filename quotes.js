@@ -453,5 +453,33 @@ window.YEAR_END_QUOTES = [
     youtubeId: 'Xwd8GTF-Tss',
     still: 'stills/31.jpg',
     stillSource: 'FilmGrab'
+  },
+  {
+    id: 32,
+    title: '캐스트 어웨이',
+    titleEn: 'Cast Away',
+    year: 2000,
+    lang: 'en',
+    quote: ['I know what I have to do now. I gotta keep breathing. Because tomorrow, the sun will rise. Who knows what the tide could bring?'],
+    kr: ['이제 내가 뭘 해야 하는지 알아. 계속 숨을 쉬어야 해. 내일이면 해가 다시 뜰 테니까. 밀물이 무엇을 가져올지 누가 알겠어?'],
+    director: '로버트 저메키스',
+    info: '화물기 추락으로 무인도에 홀로 남은 페덱스 직원 척. 시간을 붙잡으려 애쓰던 남자가 바다에게 다시 살아갈 이유를 배운다.',
+    youtubeId: 'fMoFmICrISE',
+    still: 'stills/32.jpg',
+    stillSource: 'TMDB'
+  },
+  {
+    id: 33,
+    title: '뉴욕의 연인들',
+    titleEn: "New Year's Eve",
+    year: 2011,
+    lang: 'en',
+    quote: ["That's what New Year's is all about. Getting another chance. A chance to forgive. To do better, to do more, to give more, to love more."],
+    kr: ['그게 바로 새해의 의미예요. 다시 한 번 기회를 얻는 것. 용서하고, 더 잘하고, 더 베풀고, 더 사랑할 수 있는 기회요.'],
+    director: '게리 마셜',
+    info: '새해 전야의 뉴욕, 타임스퀘어의 볼 드롭을 앞두고 저마다의 사연을 안은 사람들이 한 해의 마지막 밤을 함께 보낸다.',
+    youtubeId: 'En4ghDgfP6M',
+    still: 'stills/33.jpg',
+    stillSource: 'TMDB'
   }
 ];

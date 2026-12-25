@@ -512,7 +512,7 @@ img,svg{display:block}
   color:var(--ink-2);
 }
 
-/* signature row — small and quiet, stamp kept */
+/* signature row — small and quiet, one-line credit */
 .note-sign{
   margin-top:17px;
   display:flex;justify-content:flex-end;align-items:center;gap:9px;
@@ -521,18 +521,8 @@ img,svg{display:block}
 .sign-when{
   font-family:var(--mono);font-size:6.5px;letter-spacing:.18em;color:var(--ink-3);
 }
-.sign-name{
-  font-family:var(--kr);font-weight:400;font-size:10.5px;letter-spacing:.16em;color:var(--ink-2);
-}
-.stamp{
-  width:25px;height:25px;
-  display:grid;place-items:center;
-  background:var(--vermilion);color:#f6e9df;
-  border-radius:2px;
-  font-family:var(--kr);font-weight:700;font-size:7.5px;letter-spacing:0;line-height:1;
-  transform:rotate(-5deg);
-  box-shadow:inset 0 0 0 1px rgba(246,233,223,.36), 0 2px 4px rgba(0,0,0,.18);
-  padding-top:1px;
+.sign-credit{
+  font-family:var(--mono),var(--kr);font-size:6.5px;letter-spacing:.18em;color:var(--ink-3);
 }
 
 .card-foot{
