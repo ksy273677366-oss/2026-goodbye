@@ -375,6 +375,7 @@ img,svg{display:block}
 .letter-card.is-capturing,.letter-card.is-capturing *{animation:none !important;transition:none !important}
 .letter-card.is-capturing{transform:none !important;opacity:1 !important}
 .letter-card.is-capturing .still-img{opacity:1 !important}
+.letter-card.is-capturing{box-shadow:inset 0 0 0 1px rgba(27,26,23,.14) !important}
 .letter-world.is-entered .letter-card{animation:unfoldIn .95s var(--ease) both}
 @keyframes unfoldIn{
   0%{opacity:0;transform:translateY(38px) rotateX(-16deg) scale(.955)}
