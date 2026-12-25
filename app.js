@@ -1456,25 +1456,23 @@
     }
 
     function spawn(randomY) {
-      const isGold = Math.random() < 0.34;
-      const isSnow = Math.random() < 0.55;
+      const big = Math.random() < 0.35;
       return {
         x: Math.random() * w,
-        y: randomY ? Math.random() * h : -8 - Math.random() * 40,
-        r: isSnow ? (0.8 + Math.random() * 1.45) : (0.55 + Math.random() * 0.9),
-        vy: isSnow ? (0.14 + Math.random() * 0.24) : (0.04 + Math.random() * 0.1),
-        vx: (Math.random() - 0.5) * 0.12,
+        y: randomY ? Math.random() * h : -12 - Math.random() * 50,
+        r: big ? (2.1 + Math.random() * 1.4) : (1.1 + Math.random() * 1.1),
+        vy: big ? (0.48 + Math.random() * 0.42) : (0.28 + Math.random() * 0.28),
+        vx: (Math.random() - 0.5) * 0.22,
         drift: Math.random() * Math.PI * 2,
-        driftSpeed: 0.004 + Math.random() * 0.008,
-        alpha: isGold ? (0.22 + Math.random() * 0.3) : (0.16 + Math.random() * 0.28),
-        twinkle: Math.random() * Math.PI * 2,
-        gold: isGold
+        driftSpeed: 0.008 + Math.random() * 0.012,
+        alpha: big ? (0.58 + Math.random() * 0.3) : (0.36 + Math.random() * 0.34),
+        twinkle: Math.random() * Math.PI * 2
       };
     }
 
     function seed() {
       particles.length = 0;
-      const count = w < 640 ? 28 : 42;
+      const count = w < 640 ? 48 : 74;
       for (let i = 0; i < count; i++) particles.push(spawn(true));
     }
 
@@ -1484,21 +1482,22 @@
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.drift += p.driftSpeed;
-        p.twinkle += 0.015;
-        p.x += p.vx + Math.sin(p.drift) * 0.12;
+        p.twinkle += 0.02;
+        p.x += p.vx + Math.sin(p.drift) * 0.28;
         p.y += p.vy;
-        if (p.y > h + 12 || p.x < -16 || p.x > w + 16) {
+        if (p.y > h + 16 || p.x < -20 || p.x > w + 20) {
           particles[i] = spawn(false);
           continue;
         }
-        const a = p.alpha * (0.65 + 0.35 * Math.sin(p.twinkle));
+        const a = p.alpha * (0.78 + 0.22 * Math.sin(p.twinkle));
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.gold
-          ? ('rgba(218,188,128,' + a.toFixed(3) + ')')
-          : ('rgba(242,237,228,' + a.toFixed(3) + ')');
+        ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')';
+        ctx.shadowColor = 'rgba(255,255,255,0.45)';
+        ctx.shadowBlur = p.r > 2 ? 4 : 2;
         ctx.fill();
       }
+      ctx.shadowBlur = 0;
       raf = requestAnimationFrame(frame);
     }
 
