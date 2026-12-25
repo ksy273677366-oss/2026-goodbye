@@ -674,9 +674,7 @@
      END CREDITS — 저장 · 롤링 · 폼
      ═══════════════════════════════════════════════════════════ */
   const SEEDS = [
-    { id: 'seed-1', name: '2026년을 함께해 준 모든 분들', message: '고마웠어요. 오래 기억할게요.', seed: true },
-    { id: 'seed-2', name: '2027년의 우리', message: '새해에는 더 자주 웃어요', seed: true },
-    { id: 'seed-3', name: '이 편지를 열어 준 당신', message: '2027년도 잘 부탁해요!', seed: true }
+    { id: 'seed-1', name: '이 편지를 열어 준 당신', message: '2027년에도 잘 부탁해요', seed: true }
   ];
 
   let localCredits = loadLocal();

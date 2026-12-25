@@ -508,7 +508,7 @@ img,svg{display:block}
 }
 .film-text{
   margin:7px 0 0;
-  font-family:var(--kr);font-size:13px;line-height:1.82;letter-spacing:-.005em;
+  font-family:var(--kr);font-size:11.5px;line-height:1.75;letter-spacing:-.005em;
   color:var(--ink-2);
 }
 
@@ -685,9 +685,6 @@ img,svg{display:block}
   font-family:var(--kr);font-weight:400;font-size:18.5px;line-height:1.5;
   letter-spacing:.01em;color:var(--off);
 }
-.credit-block:first-child .credit-name{
-  font-family:var(--serif);font-style:italic;font-size:27px;letter-spacing:0;
-}
 .credit-entries{display:flex;flex-direction:column;gap:20px;margin-top:20px}
 .credit-entry{
   display:flex;flex-direction:column;align-items:center;gap:4px;
@@ -708,16 +705,33 @@ img,svg{display:block}
   font-family:var(--kr);font-size:12px;line-height:1.65;color:var(--stone);
   overflow-wrap:anywhere;
 }
+/* quiet seed line */
+.credit-entry.is-seed .e-name{color:#c9c2b5}
+/* visitor-added entries — vermilion accent so they stand apart from the seeds */
+.credit-entry:not(.is-seed){
+  padding:7px 16px 7px 18px;
+  background:rgba(176,58,46,.13);
+  box-shadow:inset 2px 0 0 var(--vermilion), inset 0 0 0 1px rgba(176,58,46,.22);
+  border-radius:2px;
+}
+.credit-entry:not(.is-seed) .e-dot{display:inline-block}
+.credit-entry:not(.is-seed) .e-name{color:#fff4e8;font-weight:700}
+.credit-entry:not(.is-seed) .e-msg{color:#cbbfb2}
+.credit-entry:not(.is-seed).is-new .e-dot{animation:dotPulse 1.6s ease-in-out infinite}
+@keyframes dotPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(176,58,46,.5)}
+  50%{box-shadow:0 0 0 5px rgba(176,58,46,0)}
+}
 .credit-entry.is-flash{animation:entryFlash 1.7s ease-out both}
 @keyframes entryFlash{
-  0%{background:rgba(176,58,46,0)}
-  16%{background:rgba(176,58,46,.34)}
-  100%{background:rgba(176,58,46,0)}
+  0%{background:rgba(176,58,46,.13)}
+  16%{background:rgba(176,58,46,.46)}
+  100%{background:rgba(176,58,46,.13)}
 }
 .credit-end .credit-role{letter-spacing:.34em}
 .credit-end .see{
   margin:0;
-  font-family:var(--serif);font-style:italic;font-size:27px;line-height:1.2;color:var(--off);
+  font-family:var(--serif);font-style:italic;font-size:18.5px;line-height:1.5;letter-spacing:.01em;color:var(--off);
 }
 
 .roll-meta{
@@ -1014,5 +1028,6 @@ img,svg{display:block}
   .letter-world.is-entered .letter-card,.letter-world .letter-card.is-revealed{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
   .flash.is-on{animation:none;opacity:0}
-  .credit-entry.is-flash{animation:none;background:rgba(176,58,46,.2)}
+  .credit-entry.is-flash{animation:none;background:rgba(176,58,46,.24)}
+  .credit-entry.is-new .e-dot{animation:none}
 }
