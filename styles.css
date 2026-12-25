@@ -105,10 +105,45 @@ img,svg{display:block}
   text-transform:uppercase;
 }
 .topbar-brand{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-ticker{
+  flex:1;min-width:0;
+  display:flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--off);
+  text-transform:none;
+}
+.topbar-ticker[hidden]{display:none}
+.topbar.is-playing-ost .topbar-brand{display:none}
+.topbar-ticker-icon{
+  color:var(--vermilion);font-size:10px;line-height:1;flex-shrink:0;
+  animation:notePulse 2.4s ease-in-out infinite;
+}
+.topbar-ticker-mask{
+  flex:1;min-width:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 14px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 14px),transparent 100%);
+}
+.topbar-ticker-track{
+  display:inline-flex;align-items:center;white-space:nowrap;
+  will-change:transform;
+  animation:ostMarquee 18s linear infinite;
+}
+.topbar-ticker-text{padding-right:38px}
+.topbar-ticker:hover .topbar-ticker-track,
+.topbar.is-muted .topbar-ticker-track{animation-play-state:paused}
+.topbar.is-muted .topbar-ticker{color:var(--stone);opacity:.68}
+.topbar.is-muted .topbar-ticker-icon{color:var(--stone);animation:none}
+@keyframes ostMarquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+@keyframes notePulse{
+  0%,100%{opacity:1}
+  50%{opacity:.45}
+}
 .sound-btn{
   appearance:none;background:none;border:1px solid var(--hair);border-radius:999px;
   display:inline-flex;align-items:center;gap:7px;
-  padding:6px 10px;height:28px;
+  padding:6px 10px;height:28px;flex-shrink:0;
   font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--off);
   cursor:pointer;white-space:nowrap;
   transition:border-color .2s ease,color .2s ease,background .2s ease;
@@ -119,7 +154,13 @@ img,svg{display:block}
 .sound-btn[aria-pressed="false"] .sound-dot{background:var(--stone)}
 
 @media (min-width:720px){
-  .topbar{padding:0 28px;font-size:9.5px}
+  .topbar{padding:0 28px;font-size:9.5px;gap:18px}
+  .topbar.is-playing-ost .topbar-brand{display:inline;flex-shrink:0}
+  .topbar-ticker{font-size:9.5px;max-width:440px;margin-left:auto;margin-right:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .topbar-ticker-track{animation:none}
+  .topbar-ticker-icon{animation:none}
 }
 
 /* ── shared helpers ───────────────────────────────────────────── */

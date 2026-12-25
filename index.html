@@ -28,15 +28,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Gowun+Batang:wght@400;700&amp;family=JetBrains+Mono:wght@300;400;500&amp;family=Noto+Sans+KR:wght@300;400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 
 <div class="grain" aria-hidden="true"></div>
 <div class="flash" id="flash" aria-hidden="true"></div>
 
-<header class="topbar">
-  <span class="topbar-brand">2026 YEAR-END SCREENING</span>
+<header class="topbar" id="topbar">
+  <span class="topbar-brand" id="topbarBrand">2026 YEAR-END SCREENING</span>
+  <div class="topbar-ticker" id="topbarTicker" aria-live="polite" hidden>
+    <span class="topbar-ticker-icon" aria-hidden="true">♪</span>
+    <div class="topbar-ticker-mask">
+      <div class="topbar-ticker-track" id="topbarTickerTrack">
+        <span class="topbar-ticker-text" id="topbarTickerA"></span>
+        <span class="topbar-ticker-text" id="topbarTickerB" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
   <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">
     <span class="sound-dot" aria-hidden="true"></span><span id="soundLabel">SOUND · ON</span>
   </button>
@@ -284,6 +293,6 @@
 
 <script src="vendor/html2canvas.min.js?v=13"></script>
 <script src="quotes.js?v=13"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

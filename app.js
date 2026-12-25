@@ -174,6 +174,47 @@
     };
   })();
 
+  /* ── TOPBAR OST TICKER ─────────────────────────────────────── */
+  const OstTicker = (function () {
+    const bar = $('#topbar');
+    const wrap = $('#topbarTicker');
+    const track = $('#topbarTickerTrack');
+    const a = $('#topbarTickerA');
+    const b = $('#topbarTickerB');
+    let lastLabel = '';
+
+    function setTrack(label) {
+      if (!bar || !wrap || !a || !b) return;
+      const text = String(label || '').replace(/\s+/g, ' ').trim();
+      if (!text) {
+        lastLabel = '';
+        wrap.hidden = true;
+        bar.classList.remove('is-playing-ost');
+        return;
+      }
+      if (text === lastLabel && !wrap.hidden) return;
+      lastLabel = text;
+      a.textContent = text;
+      b.textContent = text;
+      if (track) {
+        const dur = Math.max(14, Math.min(30, text.length * 0.42));
+        track.style.animationDuration = dur.toFixed(1) + 's';
+        track.style.animationName = 'none';
+        void track.offsetWidth;
+        track.style.animationName = '';
+      }
+      wrap.hidden = false;
+      bar.classList.add('is-playing-ost');
+    }
+
+    function setMuted(muted) {
+      if (!bar) return;
+      bar.classList.toggle('is-muted', !!muted);
+    }
+
+    return { setTrack: setTrack, setMuted: setMuted };
+  })();
+
   /* ── OST BGM (YouTube IFrame Player API) ───────────────────────── */
   const YtBgm = (function () {
     const VOL = 26; // 0–100, 배경처럼 낮게
@@ -267,6 +308,15 @@
               if (e.data === 1) {
                 retryCount = 0;
                 fadeIn(wantId);
+                try {
+                  const vd = player.getVideoData ? player.getVideoData() : null;
+                  const vt = vd && vd.title ? String(vd.title).trim() : '';
+                  const q = QUOTES[currentIndex];
+                  if (vt && q && (!vd.video_id || vd.video_id === q.youtubeId)) {
+                    const label = vt.indexOf(q.title) !== -1 ? vt : (vt + '  ·  ' + q.title);
+                    OstTicker.setTrack(label);
+                  }
+                } catch (_) {}
               } else if (e.data === 0) { // ended → loop
                 try { player.seekTo(0, true); player.playVideo(); } catch (_) {}
               } else if ((e.data === 5 || e.data === -1) && shouldPlay && enabled && unlocked && retryCount < 2) {
@@ -530,6 +580,9 @@
     if (lm) lm.textContent = 'REEL 26 · SCENE ' + pad2(index + 1) + ' / ' + TOTAL;
 
     // OST BGM — 카드가 바뀌면 해당 영화 OST로 교체 (SOUND OFF면 무음 유지)
+    const fallbackOst = q.title + (q.titleEn && q.titleEn !== q.title ? ' (' + q.titleEn + ')' : '') + ' OST';
+    OstTicker.setTrack(fallbackOst);
+    OstTicker.setMuted(!Sound.isEnabled());
     YtBgm.playFor(q.youtubeId || null);
 
     updateModalCurrent();
@@ -1337,6 +1390,7 @@
       btn.setAttribute('aria-pressed', String(on));
       btn.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
       label.textContent = on ? 'SOUND · ON' : 'SOUND · OFF';
+      OstTicker.setMuted(!on);
     }
     btn.addEventListener('click', function () {
       const next = !Sound.isEnabled();
