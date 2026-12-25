@@ -1043,7 +1043,7 @@
       kr.textContent = '공유 크레딧을 불러오는 중이에요.';
     } else {
       mono.textContent = 'LOCAL — SAVED ON THIS DEVICE';
-      kr.textContent = '지금은 이 브라우저에만 저장돼요. 구글 시트를 연결하면 모든 기기에서 함께 보여요.';
+      kr.textContent = '지금은 이 기기에만 저장돼요.';
     }
   }
 

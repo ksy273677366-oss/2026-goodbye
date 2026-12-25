@@ -1068,3 +1068,11 @@ img,svg{display:block}
   .credit-entry.is-flash{animation:none}
   .credit-entry.is-new .e-dot{animation:none}
 }
+
+/* subtle BGM sound hint under hero description */
+.hero-sound-hint{
+  margin:7px 0 0;
+  font-family:var(--kr);font-size:10.5px;line-height:1.5;
+  color:rgba(142,136,127,.72);letter-spacing:-.005em;
+  word-break:keep-all;
+}
