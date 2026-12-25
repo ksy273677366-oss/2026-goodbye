@@ -537,8 +537,6 @@
     }).join('');
 
     return [
-      creditBlock('A YEAR-END LETTER BY', '서영'),
-      creditBlock('DIRECTED BY', '권서영'),
       creditBlock('STARRING', '2026년의 우리'),
       '<div class="credit-block credit-block--thanks">' +
         '<p class="credit-role">SPECIAL THANKS TO</p>' +
