@@ -1117,4 +1117,10 @@ img,svg{display:block}
   color:rgba(142,136,127,.72);letter-spacing:-.005em;
   word-break:keep-all;
 }
-.hero-curator-note{margin-top:3px;opacity:.9}
+.hero-curator-note{
+  margin-top:8px;
+  font-size:11.5px;
+  font-weight:500;
+  color:var(--off);
+  opacity:.95;
+}
