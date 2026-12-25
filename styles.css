@@ -587,7 +587,14 @@ img,svg{display:block}
 .btn-mono{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;opacity:.62}
 .btn-ghost{flex:1;min-width:0;height:46px;border-color:var(--hair-strong);color:var(--off);font-size:13px;justify-content:center}
 .btn-ghost:hover{background:rgba(234,229,220,.07);border-color:var(--off)}
-.btn-save{width:100%;justify-content:space-between;padding:0 16px;gap:10px}
+.btn-save{
+  width:100%;justify-content:space-between;padding:0 20px;gap:10px;
+  height:53px;font-size:15px;font-weight:700;
+  background:var(--vermilion);color:#f7ece5;border-color:var(--vermilion);
+  box-shadow:0 10px 24px -14px rgba(176,58,46,.9);
+}
+.btn-save:hover{background:var(--vermilion-deep);border-color:var(--vermilion-deep);color:#fff7ef}
+.btn-save .btn-mono{opacity:.92;font-size:9.5px;color:#f7ece5}
 .btn-save[disabled]{opacity:.55;cursor:progress}
 
 /* hidden YouTube audio host */
