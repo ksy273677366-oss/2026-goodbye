@@ -428,7 +428,7 @@ window.YEAR_END_QUOTES = [
   },
   {
     id: 30,
-    title: '빅 피시',
+    title: '빅 피쉬',
     titleEn: 'Big Fish',
     year: 2003,
     lang: 'en',

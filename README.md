@@ -87,7 +87,7 @@
 | 27 | 그랜드 부다페스트 호텔 | FilmGrab |
 | 28 | 코코 | FilmGrab |
 | 29 | 포레스트 검프 | FilmGrab |
-| 30 | 빅 피시 | FilmGrab |
+| 30 | 빅 피쉬 | FilmGrab |
 | 31 | 메멘토 | FilmGrab |
 | 32 | 캐스트 어웨이 | TMDB |
 | 33 | 뉴욕의 연인들 | TMDB |
