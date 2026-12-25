@@ -1151,15 +1151,32 @@
     })();
 
     ready.then(function () {
-      card.classList.add('is-capturing');
-      void card.offsetWidth;
+      // 화면 밖 컨텍스트에서 캒처하기 위해 같은 카드를 복제해 숨은 호스트에 잠시 올린다
+      // (clip-path는 브라우저에는 보이지 않고, html2canvas는 무시하므로 캒처는 정상)
+      const clone = card.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.remove('is-revealed');
+      clone.classList.add('is-capturing');
+      const dropIds = clone.querySelectorAll('[id]');
+      for (let i = 0; i < dropIds.length; i++) dropIds[i].removeAttribute('id');
+      const host = document.createElement('div');
+      host.className = 'capture-host';
+      host.style.cssText = 'position:fixed;left:0;top:0;width:' + card.offsetWidth + 'px;z-index:2147483647;pointer-events:none;clip-path:inset(100%);-webkit-clip-path:inset(100%);';
+      host.appendChild(clone);
+      document.body.appendChild(host);
       const scale = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
-      return window.html2canvas(card, {
+      return window.html2canvas(clone, {
         backgroundColor: '#f2ede4',
         scale: scale,
         useCORS: true,
         allowTaint: false,
         logging: false
+      }).then(function (canvas) {
+        if (host.parentNode) host.parentNode.removeChild(host);
+        return canvas;
+      }, function (err) {
+        if (host.parentNode) host.parentNode.removeChild(host);
+        throw err;
       });
     }).then(function (canvas) {
       return new Promise(function (resolve, reject) {
@@ -1184,7 +1201,6 @@
     }).catch(function () {
       toast('SAVE FAILED', '카드 저장에 실패했어요. 한 번 더 눌러 주세요.');
     }).then(function () {
-      card.classList.remove('is-capturing');
       jpgBusy = false;
       if (btn) btn.disabled = false;
       if (label) label.textContent = orig;
