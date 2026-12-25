@@ -1167,3 +1167,11 @@ main{position:relative;z-index:3}
   color:var(--off);
   opacity:.95;
 }
+.credits-note{
+  margin:10px 0 0;
+  font-family:var(--kr);
+  font-size:12px;
+  line-height:1.5;
+  color:var(--stone);
+  letter-spacing:-.005em;
+}

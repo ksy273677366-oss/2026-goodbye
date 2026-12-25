@@ -908,7 +908,7 @@
     const viewport = $('#rollViewport');
     const mover = $('#rollMover');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const SPEEDS = [1, 1.5, 0.65];
+    const SPEEDS = [0.65, 1, 1.5];
     const BASE_SPEED = 24; // px / sec at 1×
 
     let groupH = 0, offset = 0, multIdx = 0;
