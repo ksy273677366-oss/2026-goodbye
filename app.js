@@ -465,7 +465,10 @@
       tryPlay(); // 자동재생 시도 — 막히면 아래 첫 제스처 리스너가 이어 받는다
       if (el.paused) arm();
     }
-    return { init: init, setEnabled: setEnabled, fadeOutAndStop: fadeOutAndStop, stopNow: stopNow, tryPlay: tryPlay };
+    function isPlaying() {
+      return !!(el && !el.paused && !finished);
+    }
+    return { init: init, setEnabled: setEnabled, fadeOutAndStop: fadeOutAndStop, stopNow: stopNow, tryPlay: tryPlay, isPlaying: isPlaying, isFinished: function () { return finished; } };
   })();
 
   /* ── TOAST ────────────────────────────────────────────────── */
@@ -1403,6 +1406,14 @@
       OstTicker.setMuted(!on);
     }
     btn.addEventListener('click', function () {
+      // 첫 화면에서 자동재생이 막혀 아직 안 울리고 있을 때는 끄지 않고 바로 재생 시작
+      if (Sound.isEnabled() && !OpeningBgm.isFinished() && !OpeningBgm.isPlaying()) {
+        Sound.unlock();
+        OpeningBgm.setEnabled(true);
+        paint();
+        Sound.chime(true);
+        return;
+      }
       const next = !Sound.isEnabled();
       Sound.setEnabled(next);
       YtBgm.setEnabled(next);
