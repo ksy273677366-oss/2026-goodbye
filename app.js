@@ -593,10 +593,8 @@
     if (lm) lm.textContent = 'REEL 26 · SCENE ' + pad2(index + 1) + ' / ' + TOTAL;
 
     // OST BGM — 카드가 바뀌면 해당 영화 OST로 교체 (SOUND OFF면 무음 유지)
-    const exactOst = q.ostTitle || (q.title + (q.titleEn && q.titleEn !== q.title ? ' (' + q.titleEn + ')' : '') + ' OST');
-    OstTicker.setTrack(exactOst);
+    OstTicker.setTrack('Silent Night (Solo Piano) — Mystery Mammal');
     OstTicker.setMuted(!Sound.isEnabled());
-    YtBgm.playFor(q.youtubeId || null);
 
     updateModalCurrent();
   }
@@ -668,9 +666,8 @@
     const cdText = $('#cdText');
     const nextIdx = presetCard !== null ? presetCard : pickIndex(-1);
 
-    OpeningBgm.fadeOutAndStop();
     Sound.unlock();
-    YtBgm.unlock(QUOTES[nextIdx]);
+    if (Sound.isEnabled()) OpeningBgm.tryPlay();
     opening.classList.add('is-suspense');
     sleeve.classList.add('is-drumming');
 
@@ -737,7 +734,6 @@
     const card = $('#letterCard');
     wrap.classList.add('is-loading');
 
-    YtBgm.pauseNow();
     Sound.unlock();
     Sound.drumroll(1.0);
 
@@ -1416,7 +1412,6 @@
       }
       const next = !Sound.isEnabled();
       Sound.setEnabled(next);
-      YtBgm.setEnabled(next);
       OpeningBgm.setEnabled(next);
       paint();
       if (next) Sound.chime(true);
@@ -1552,7 +1547,6 @@
     bindModal();
     bindSound();
     bindStill();
-    YtBgm.preload();
     OpeningBgm.init();
 
     Roll.init();
