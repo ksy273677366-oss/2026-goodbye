@@ -402,8 +402,8 @@
   /* ── OPENING BGM (로컬 <audio loop> — 광고 없음, 자동재생 막히면 첫 제스처에 시작) ── */
   const OpeningBgm = (function () {
     const el = document.getElementById('openingAudio');
-    const VOL = 0.42;
-    const EVENTS = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll', 'click'];
+    const VOL = 0.80;
+    const EVENTS = ['pointerdown', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'keydown', 'wheel', 'scroll', 'click'];
     let enabled = true;
     let finished = false; // 카드로 넘어간 뒤에는 다시 재생하지 않는다
     let armed = false;

@@ -728,7 +728,7 @@ main{position:relative;z-index:3}
 .btn-primary{width:100%;background:var(--off);color:var(--ink);border-color:var(--off)}
 .btn-primary:hover{background:var(--vermilion);border-color:var(--vermilion);color:#f7ece5}
 .btn-mono{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;opacity:.62}
-.btn-ghost{flex:1;min-width:0;height:46px;border-color:var(--hair-strong);color:var(--off);font-size:13px;justify-content:center}
+.btn-ghost{flex:1;min-width:0;height:46px;background:#141416;border-color:var(--hair-strong);color:var(--off);font-size:13px;justify-content:center}
 .btn-ghost:hover{background:rgba(234,229,220,.07);border-color:var(--off)}
 .btn-save{
   flex:none;width:100%;justify-content:space-between;padding:0 20px;gap:10px;
