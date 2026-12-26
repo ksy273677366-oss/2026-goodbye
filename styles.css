@@ -264,9 +264,9 @@ main{position:relative;z-index:3}
   letter-spacing:-.005em;
 }
 .hero-desc{
-  margin:8px 0 0;max-width:36em;
-  font-family:var(--kr);font-size:12px;line-height:1.78;letter-spacing:-.005em;color:var(--stone);
-  word-break:keep-all;overflow-wrap:anywhere;
+  margin:10px 0 0;max-width:36em;
+  font-family:var(--kr);font-size:12px;line-height:1.82;letter-spacing:-.01em;color:var(--stone);
+  word-break:keep-all;overflow-wrap:break-word;
 }
 .opening-audio{display:none}
 
@@ -1172,23 +1172,41 @@ main{position:relative;z-index:3}
 
 /* subtle BGM sound hint under hero description */
 .hero-sound-hint{
-  margin:7px 0 0;
-  font-family:var(--kr);font-size:10.5px;line-height:1.5;
-  color:rgba(142,136,127,.72);letter-spacing:-.005em;
+  margin:10px 0 0;
+  font-family:var(--kr);font-size:10.5px;line-height:1.55;
+  color:rgba(142,136,127,.76);letter-spacing:-.01em;
   word-break:keep-all;
 }
 .hero-curator-note{
-  margin-top:8px;
+  margin-top:12px;
   font-size:11.5px;
+  line-height:1.65;
   font-weight:500;
   color:var(--off);
   opacity:.95;
+}
+.hero-curator-body{
+  display:inline-block;
+  margin-top:2px;
+  font-weight:400;
+  color:rgba(234,229,220,.88);
 }
 .credits-note{
   margin:10px 0 0;
   font-family:var(--kr);
   font-size:12px;
-  line-height:1.5;
+  line-height:1.55;
   color:var(--stone);
-  letter-spacing:-.005em;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+}
+.foot-credit,
+.status-kr,
+.toast-kr,
+.film-text,
+.modal-quote,
+.q-kr,
+.q-trans-text{
+  word-break:keep-all;
+  overflow-wrap:break-word;
 }
