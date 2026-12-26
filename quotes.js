@@ -19,7 +19,10 @@ window.YEAR_END_QUOTES = [
     year: 1946,
     lang: 'en',
     quote: ['Remember, no man is a failure who has friends.'],
-    kr: ['기억해, 친구가 있는 사람은 결코 실패한 인생이 아니야.'],
+    kr: [
+      '기억해, 친구가 있는 사람은',
+      '결코 실패한 인생이 아니야.'
+    ],
     director: '프랭크 카프라',
     info: '인생이 무너진 밤, 천사가 조지에게 그가 남긴 것들을 보여 준다. 크리스마스 이브에 보는 가장 다정한 인생 찬가.',
     youtubeId: 'MG5XeDlY444',
@@ -38,8 +41,11 @@ window.YEAR_END_QUOTES = [
       'All we can do is do our best to relish this remarkable ride.'
     ],
     kr: [
-      '우리는 모두 매일 함께 시간 여행을 하고 있어.',
-      '우리가 할 수 있는 건 이 멋진 여행을 최선을 다해 즐기는 것뿐이야.'
+      '우리는 모두 매일 함께',
+      '시간 여행을 하고 있어.',
+      '우리가 할 수 있는 건',
+      '이 멋진 여행을 최선을 다해',
+      '즐기는 것뿐이야.'
     ],
     director: '리처드 커티스',
     info: '시간을 되돌릴 수 있는 아들에게 아버지가 가르쳐 준 건, 하루를 다시 사는 법이었다. 가족과 사랑에 대한 이야기.',
@@ -55,7 +61,12 @@ window.YEAR_END_QUOTES = [
     year: 2013,
     lang: 'en',
     quote: ["I just wanted you to know that there will be a piece of you in me always, and I'm grateful for that."],
-    kr: ['내 안에 언제나 당신의 한 조각이 남아 있을 거라는 걸, 그리고 그게 정말 고맙다는 걸 알아줬으면 해.'],
+    kr: [
+      '내 안에 언제나',
+      '당신의 한 조각이 남아 있을 거라는 걸,',
+      '그리고 그게 정말 고맙다는 걸',
+      '알아줬으면 해.'
+    ],
     director: '스파이크 존즈',
     info: '외로운 편지 대필 작가 테오도어가 운영체제 사만다와 사랑에 빠진다. 사랑과 상실을 조용히 묻는 SF.',
     youtubeId: '5TuF73ciDos',
@@ -75,7 +86,8 @@ window.YEAR_END_QUOTES = [
       'And that was enough.'
     ],
     kr: [
-      '거창하거나 가벼운 얘기를 나눈 건 아니야.',
+      '거창하거나 가벼운 얘기를',
+      '나눈 건 아니야.',
       '그냥 거기 함께 있었을 뿐인데,',
       '그걸로 충분했어.'
     ],
@@ -93,7 +105,10 @@ window.YEAR_END_QUOTES = [
     year: 2009,
     lang: 'en',
     quote: ['Thanks for the adventure — now go have a new one!'],
-    kr: ['멋진 모험을 함께해 줘서 고마웠어. 이제 새로운 모험을 떠나봐!'],
+    kr: [
+      '멋진 모험을 함께해 줘서 고마웠어.',
+      '이제 새로운 모험을 떠나봐!'
+    ],
     director: '피트 닥터',
     info: '집을 풍선에 매달아 모험을 떠난 노인 칼과 소년 러셀. 사랑과 이별, 그리고 다시 시작하는 용기의 이야기.',
     youtubeId: 'S1uWHjhluTI',
@@ -137,7 +152,10 @@ window.YEAR_END_QUOTES = [
     titleEn: 'The Miracles of the Namiya General Store',
     year: 2017,
     lang: 'ko',
-    quote: ['내 얘기를 누가 들어주기만 해도 고마웠던 일, 자주 있었잖아?'],
+    quote: [
+      '내 얘기를 누가 들어주기만 해도',
+      '고마웠던 일, 자주 있었잖아?'
+    ],
     kr: null,
     director: '히로키 류이치',
     info: '폐업한 잡화점의 편지함에 30년 전 편지들이 쏟아진다. 동네 아이와 할아버지가 나누는 시간을 넘은 답장.',
@@ -152,7 +170,10 @@ window.YEAR_END_QUOTES = [
     titleEn: 'Decision to Leave',
     year: 2022,
     lang: 'ko',
-    quote: ['사실 너 아니었으면 내 인생 공허했다, 요렇게 좀 전해주세요.'],
+    quote: [
+      '사실 너 아니었으면 내 인생 공허했다,',
+      '요렇게 좀 전해주세요.'
+    ],
     kr: null,
     director: '박찬욱',
     info: '산에서 벌어진 추락사를 조사하는 형사 해준과 피해자의 아내 서래. 수사와 마음 사이에서 흔들리는 두 사람.',
@@ -168,9 +189,12 @@ window.YEAR_END_QUOTES = [
     year: 1998,
     lang: 'ko',
     quote: [
-      '내 기억 속의 무수한 사진들처럼 사랑도 언젠가 추억으로 그친다는 것을 난 알고 있었습니다.',
+      '내 기억 속의 무수한 사진들처럼',
+      '사랑도 언젠가 추억으로 그친다는 것을',
+      '난 알고 있었습니다.',
       '하지만 당신만은 추억이 되질 않았습니다.',
-      '사랑을 간직한 채 떠날 수 있게 해 준 당신께 고맙단 말을 남깁니다.'
+      '사랑을 간직한 채 떠날 수 있게 해 준',
+      '당신께 고맙단 말을 남깁니다.'
     ],
     kr: null,
     director: '허진호',
@@ -187,8 +211,10 @@ window.YEAR_END_QUOTES = [
     year: 2018,
     lang: 'ko',
     quote: [
-      '혜원이가 힘들 때마다 이곳의 흙냄새와 바람과 햇볕을 기억한다면,',
-      '언제든 다시 털고 일어날 수 있을 거라는 걸 엄마는 믿어.'
+      '혜원이가 힘들 때마다 이곳의',
+      '흙냄새와 바람과 햇볕을 기억한다면,',
+      '언제든 다시 털고 일어날 수 있을 거라는 걸',
+      '엄마는 믿어.'
     ],
     kr: null,
     director: '임순례',
@@ -205,9 +231,13 @@ window.YEAR_END_QUOTES = [
     year: 2018,
     lang: 'ko',
     quote: [
-      '어떻게 사는 것이 맞을까. 어느 날 알 것 같다가도 정말 모르겠어.',
-      '다만 나쁜 일들이 닥치면서도 기쁜 일들이 함께 한다는 것.',
-      '우리는 늘 누군가를 만나 무언가를 나눈다는 것. 세상은 참 신기하고 아름답다.'
+      '어떻게 사는 것이 맞을까.',
+      '어느 날 알 것 같다가도 정말 모르겠어.',
+      '다만 나쁜 일들이 닥치면서도',
+      '기쁜 일들이 함께 한다는 것.',
+      '우리는 늘 누군가를 만나',
+      '무언가를 나눈다는 것.',
+      '세상은 참 신기하고 아름답다.'
     ],
     kr: null,
     director: '김보라',
@@ -224,8 +254,10 @@ window.YEAR_END_QUOTES = [
     year: 2000,
     lang: 'ko',
     quote: [
-      '옛날에는 남에게 말 못 할 비밀이 있으면 산에 올라가 나무를 찾고,',
-      '그 나무에 구멍을 뚫어 비밀을 속삭인 다음 흙으로 덮었대.',
+      '옛날에는 남에게 말 못 할 비밀이 있으면',
+      '산에 올라가 나무를 찾고,',
+      '그 나무에 구멍을 뚫어 비밀을 속삭인 다음',
+      '흙으로 덮었대.',
       '그리고 그 비밀을 영원히 거기 두는 거야.'
     ],
     kr: null,
@@ -273,7 +305,10 @@ window.YEAR_END_QUOTES = [
     year: 1988,
     lang: 'en',
     quote: ["Life isn't like in the movies. Life... is much harder."],
-    kr: ['인생은 영화처럼 흐르지 않아. 인생은… 훨씬 더 힘들지.'],
+    kr: [
+      '인생은 영화처럼 흐르지 않아.',
+      '인생은… 훨씬 더 힘들지.'
+    ],
     director: '주세페 토르나토레',
     info: '어린 토토와 영사기사 알프레도의 우정, 그리고 영화가 사라져 가는 작은 마을. 영화에 보내는 가장 다정한 편지.',
     youtubeId: '6lRqY7eu0BU',
@@ -288,7 +323,11 @@ window.YEAR_END_QUOTES = [
     year: 1989,
     lang: 'en',
     quote: ['… when you realize you want to spend the rest of your life with somebody, you want the rest of your life to start as soon as possible.'],
-    kr: ['…평생을 함께하고 싶다는 걸 깨닫는 순간, 남은 인생이 그날 바로 시작됐으면 싶어져.'],
+    kr: [
+      '…평생을 함께하고 싶다는 걸 깨닫는 순간,',
+      '남은 인생이 그날 바로',
+      '시작됐으면 싶어져.'
+    ],
     director: '롭 라이너',
     info: '대학을 졸업하던 날 처음 만난 두 사람이 십이 년에 걸쳐 티격태격하며 사랑을 알아 간다. 새해 전야의 카운트다운.',
     youtubeId: '_UnQOfPwZfs',
@@ -303,7 +342,11 @@ window.YEAR_END_QUOTES = [
     year: 2003,
     lang: 'en',
     quote: ["If you look for it, I've got a sneaky feeling you'll find that love actually is all around."],
-    kr: ['찾아보려고 하면, 사랑은 사실 어디에나 있다는 느낌이 들 거예요.'],
+    kr: [
+      '찾아보려고 하면,',
+      '사랑은 사실 어디에나 있다는',
+      '느낌이 들 거예요.'
+    ],
     director: '리처드 커티스',
     info: '크리스마스가 다가오는 런던의 열 가닥 사랑 이야기. 공항에 내리는 사람들을 보며 나누는 첫 독백.',
     youtubeId: 'lB8AQt0zTMw',
@@ -333,7 +376,10 @@ window.YEAR_END_QUOTES = [
     year: 2018,
     lang: 'en',
     quote: ['The world is full of lonely people afraid to make the first move.'],
-    kr: ['세상은 먼저 손 내미는 걸 두려워하는 외로운 사람들로 가득하지.'],
+    kr: [
+      '세상은 먼저 손 내미는 걸 두려워하는',
+      '외로운 사람들로 가득하지.'
+    ],
     director: '피터 패럴리',
     info: '흑인 피아니스트 셜리와 이탈리아계 운전기사 토니가 미국 남부를 달린 실화 바탕 이야기. 편견을 넘어선 우정.',
     youtubeId: 'LVlyZro8KBM',
@@ -348,7 +394,10 @@ window.YEAR_END_QUOTES = [
     year: 2014,
     lang: 'en',
     quote: ['Love is the one thing that transcends time and space.'],
-    kr: ['사랑은 시간과 공간을 초월하는 유일한 것이야.'],
+    kr: [
+      '사랑은 시간과 공간을 초월하는',
+      '유일한 것이야.'
+    ],
     director: '크리스토퍼 놀란',
     info: '지구를 떠나 인류의 새 터전을 찾아 나선 쿠퍼 일행. 아들과 딸을 향한 아버지의 시간.',
     youtubeId: 'JuSsvM8B4Jc',
@@ -363,7 +412,10 @@ window.YEAR_END_QUOTES = [
     year: 2016,
     lang: 'en',
     quote: ["Here's to the fools who dream, crazy as they may seem."],
-    kr: ['꿈꾸는 바보들에게 건배. 미친 것처럼 보일지라도.'],
+    kr: [
+      '꿈꾸는 바보들에게 건배.',
+      '미친 것처럼 보일지라도.'
+    ],
     director: '데이미언 셔젤',
     info: '할리우드에서 꿈을 좇는 재즈 피아니스트 세바스찬과 배우 지망생 미아. 별빛 아래 이어지는 사랑과 선택.',
     youtubeId: 'GTWqwSNQCcg',
@@ -385,9 +437,12 @@ window.YEAR_END_QUOTES = [
     ],
     kr: [
       '물고기 이야기를 들었어.',
-      '어린 물고기가 늙은 물고기에게 말했대. “바다를 찾고 있어요.”',
-      '“바다?” 늙은 물고기가 말했어. “지금 네가 있는 곳이 바로 바다야.”',
-      '“이게요?” 어린 물고기가 말했어. “이건 물이잖아요. 내가 찾는 건 바다라고요.”'
+      '어린 물고기가 늙은 물고기에게 말했대.',
+      '“바다를 찾고 있어요.”',
+      '“바다?” 늙은 물고기가 말했어.',
+      '“지금 네가 있는 곳이 바로 바다야.”',
+      '“이게요?” 어린 물고기가 말했어.',
+      '“이건 물이잖아요. 내가 찾는 건 바다라고요.”'
     ],
     director: '피트 닥터',
     info: '재즈 피아니스트 조 가드너가 지구로 돌아가는 길에 만난 영혼 22. 살아 있다는 것의 ‘스파크’를 묻는 이야기.',
@@ -422,9 +477,12 @@ window.YEAR_END_QUOTES = [
       "But every once in a while you find someone who's iridescent, and when you do, nothing will ever compare."
     ],
     kr: [
-      '어떤 사람은 무광으로, 어떤 사람은 새틴으로, 어떤 사람은 광택으로 태어나지.',
+      '어떤 사람은 무광으로,',
+      '어떤 사람은 새틴으로,',
+      '어떤 사람은 광택으로 태어나지.',
       '하지만 가끔은 무지갯빛인 사람을 만나게 돼.',
-      '그런 사람을 만나면, 그 무엇과도 비교할 수 없어.'
+      '그런 사람을 만나면,',
+      '그 무엇과도 비교할 수 없어.'
     ],
     director: '롭 라이너',
     info: '어릴 때부터 브라이스에게 마음을 뺏긴 줄리와, 그런 줄리를 모르고 지내던 브라이스. 첫사랑의 시선이 뒤바뀐다.',
@@ -440,7 +498,10 @@ window.YEAR_END_QUOTES = [
     year: 2011,
     lang: 'en',
     quote: ['Nostalgia is denial — denial of the painful present.'],
-    kr: ['향수는 부정이야. 고통스러운 현재에 대한 부정이지.'],
+    kr: [
+      '향수는 부정이야.',
+      '고통스러운 현재에 대한 부정이지.'
+    ],
     director: '우디 앨런',
     info: '자정이 되면 1920년대 파리로 시간 여행하는 시나리오 작가 길. 어느 시대가 진짜 ‘황금기’인지 묻는다.',
     youtubeId: 'NyDz4Okg-Hs',
@@ -455,7 +516,11 @@ window.YEAR_END_QUOTES = [
     year: 2014,
     lang: 'en',
     quote: ['You see, there are still faint glimmers of civilization left in this barbaric slaughterhouse that was once known as humanity.'],
-    kr: ['보세요, 한때 인류라 불리던 이 야만적인 도살장에도 아직 문명의 희미한 빛은 남아 있답니다.'],
+    kr: [
+      '보세요, 한때 인류라 불리던',
+      '이 야만적인 도살장에도',
+      '아직 문명의 희미한 빛은 남아 있답니다.'
+    ],
     director: '웨스 앤더슨',
     info: '전설적인 호텔 지배인 무스타파와 로비 보이 제로의 유산과 모험. 화려한 색채와 시적인 유머.',
     youtubeId: '3bF0WciTZzg',
@@ -477,7 +542,8 @@ window.YEAR_END_QUOTES = [
     kr: [
       '기억해 줘, 작별 인사를 해야 하지만.',
       '기억해 줘, 울지 않아도 돼.',
-      '멀리 떨어져 있어도, 널 내 마음에 담아둘게.'
+      '멀리 떨어져 있어도,',
+      '널 내 마음에 담아둘게.'
     ],
     director: '리 언크리치',
     info: '음악을 금지한 가족 사이에서 기타를 터치다 죽은 자들의 나라로 건너간 소년 미겔. 가족과 기억의 이야기.',
@@ -498,7 +564,8 @@ window.YEAR_END_QUOTES = [
     ],
     kr: [
       '우리 엄마는 늘 말했지.',
-      '앞으로 나아가려면 과거는 뒤에 두어야 한다고.'
+      '앞으로 나아가려면',
+      '과거는 뒤에 두어야 한다고.'
     ],
     director: '로버트 저메키스',
     info: '앨라배마의 순수한 청년 포레스트가 미국 현대사를 뚫고 달린다. 사랑과 상실, 그리고 앞으로 나아가는 법.',
@@ -519,7 +586,8 @@ window.YEAR_END_QUOTES = [
     ],
     kr: [
       '이상한 건, 슬픈 얼굴이 하나도 없다는 거야.',
-      '모두들 너를 만나서, 제대로 배웅해 주게 돼서 기뻐하고 있어.'
+      '모두들 너를 만나서,',
+      '제대로 배웅해 주게 돼서 기뻐하고 있어.'
     ],
     director: '팀 버튼',
     info: '병상의 아버지가 남긴 거짓말 같은 이야기들을, 아들이 마지막에 이어 쓴다. 노란 수선화 밭의 전설.',
@@ -535,7 +603,11 @@ window.YEAR_END_QUOTES = [
     year: 2000,
     lang: 'en',
     quote: ["I have to believe that my actions still have meaning, even if I can't remember them."],
-    kr: ['기억하지 못하더라도, 내가 해 온 일들엔 여전히 의미가 있다고 믿어야 해.'],
+    kr: [
+      '기억하지 못하더라도,',
+      '내가 해 온 일들엔 여전히',
+      '의미가 있다고 믿어야 해.'
+    ],
     director: '크리스토퍼 놀란',
     info: '단기 기억 상실에 걸린 레너드가 아내를 죽인 범인을 쫓아 남긴 메모와 문신을 따라간다. 거꾸로 흐르는 스릴러.',
     youtubeId: 'Xwd8GTF-Tss',
@@ -555,7 +627,8 @@ window.YEAR_END_QUOTES = [
       'Who knows what the tide could bring?'
     ],
     kr: [
-      '이제 내가 뭘 해야 하는지 알아. 계속 숨을 쉬어야 해.',
+      '이제 내가 뭘 해야 하는지 알아.',
+      '계속 숨을 쉬어야 해.',
       '내일이면 해가 다시 뜰 테니까.',
       '밀물이 무엇을 가져올지 누가 알겠어?'
     ],
@@ -579,8 +652,9 @@ window.YEAR_END_QUOTES = [
     ],
     kr: [
       '그게 바로 새해의 의미예요.',
-      '다시 한 번 기회를 얻는 것. 용서하고,',
-      '더 잘하고, 더 베풀고, 더 사랑할 수 있는 기회요.'
+      '다시 한 번 기회를 얻는 것.',
+      '용서하고, 더 잘하고, 더 베풀고,',
+      '더 사랑할 수 있는 기회요.'
     ],
     director: '게리 마셜',
     info: '새해 전야의 뉴욕, 타임스퀘어의 볼 드롭을 앞두고 저마다의 사연을 안은 사람들이 한 해의 마지막 밤을 함께 보낸다.',
