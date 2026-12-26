@@ -275,6 +275,9 @@ main{position:relative;z-index:3}
 .sleeve{
   position:relative;
   width:100%;aspect-ratio:1.52 / 1;
+  color-scheme:only light;
+  forced-color-adjust:none;
+  background-color:#f8f6f0;
   background:
     radial-gradient(120% 140% at 12% 0%, rgba(255,255,255,.72), rgba(255,255,255,0) 50%),
     linear-gradient(180deg, #fcfbf8 0%, #f4f2ec 100%);
@@ -456,6 +459,9 @@ main{position:relative;z-index:3}
 
 .letter-card{
   position:relative;
+  color-scheme:only light;
+  forced-color-adjust:none;
+  background-color:#faf9f5;
   background:
     linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 22%),
     var(--paper);
