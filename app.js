@@ -312,7 +312,9 @@
                   const vd = player.getVideoData ? player.getVideoData() : null;
                   const vt = vd && vd.title ? String(vd.title).trim() : '';
                   const q = QUOTES[currentIndex];
-                  if (vt && q && (!vd.video_id || vd.video_id === q.youtubeId)) {
+                  if (q && q.ostTitle) {
+                    OstTicker.setTrack(q.ostTitle);
+                  } else if (vt && q && (!vd.video_id || vd.video_id === q.youtubeId)) {
                     const label = vt.indexOf(q.title) !== -1 ? vt : (vt + '  ·  ' + q.title);
                     OstTicker.setTrack(label);
                   }
@@ -400,7 +402,7 @@
   /* ── OPENING BGM (로컬 <audio loop> — 광고 없음, 자동재생 막히면 첫 제스처에 시작) ── */
   const OpeningBgm = (function () {
     const el = document.getElementById('openingAudio');
-    const VOL = 0.28;
+    const VOL = 0.42;
     const EVENTS = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll', 'click'];
     let enabled = true;
     let finished = false; // 카드로 넘어간 뒤에는 다시 재생하지 않는다
@@ -411,13 +413,16 @@
       try {
         if (el.volume !== VOL) el.volume = VOL;
         const p = el.play();
-        if (p && p.catch) p.catch(function () {});
+        if (p && p.then) {
+          p.then(function () { if (!el.paused) disarm(); }).catch(function () {});
+        } else if (!el.paused) {
+          disarm();
+        }
       } catch (_) {}
     }
     function onGesture() {
       if (finished || !enabled) return;
       tryPlay();
-      if (el && !el.paused) disarm();
     }
     function arm() {
       if (armed) return;
@@ -585,8 +590,8 @@
     if (lm) lm.textContent = 'REEL 26 · SCENE ' + pad2(index + 1) + ' / ' + TOTAL;
 
     // OST BGM — 카드가 바뀌면 해당 영화 OST로 교체 (SOUND OFF면 무음 유지)
-    const fallbackOst = q.title + (q.titleEn && q.titleEn !== q.title ? ' (' + q.titleEn + ')' : '') + ' OST';
-    OstTicker.setTrack(fallbackOst);
+    const exactOst = q.ostTitle || (q.title + (q.titleEn && q.titleEn !== q.title ? ' (' + q.titleEn + ')' : '') + ' OST');
+    OstTicker.setTrack(exactOst);
     OstTicker.setMuted(!Sound.isEnabled());
     YtBgm.playFor(q.youtubeId || null);
 

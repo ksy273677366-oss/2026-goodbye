@@ -114,11 +114,28 @@ img,svg{display:block}
 }
 .topbar-ticker{
   flex:1;min-width:0;
-  display:flex;align-items:center;gap:6px;
-  font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--off);
+  display:flex;flex-direction:column;justify-content:center;gap:2px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:var(--off);
   text-transform:none;
 }
 .topbar-ticker[hidden]{display:none}
+.topbar-ticker-row{
+  display:flex;align-items:center;gap:6px;min-width:0;width:100%;
+}
+.topbar-ticker-warn{
+  margin:0;
+  padding-left:14px;
+  font-family:var(--kr);
+  font-size:8px;
+  line-height:1.15;
+  letter-spacing:-.01em;
+  color:var(--stone);
+  opacity:.78;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.topbar.is-playing-ost{height:48px}
 .topbar.is-playing-ost .topbar-brand{display:none}
 .topbar-ticker-icon{
   color:var(--vermilion);font-size:10px;line-height:1;flex-shrink:0;

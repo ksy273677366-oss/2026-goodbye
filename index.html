@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Gowun+Batang:wght@400;700&amp;family=JetBrains+Mono:wght@300;400;500&amp;family=Noto+Sans+KR:wght@300;400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
 
@@ -40,13 +40,16 @@
 <header class="topbar" id="topbar">
   <span class="topbar-brand" id="topbarBrand">2026 YEAR-END SCREENING</span>
   <div class="topbar-ticker" id="topbarTicker" aria-live="polite" hidden>
-    <span class="topbar-ticker-icon" aria-hidden="true">♪</span>
-    <div class="topbar-ticker-mask">
-      <div class="topbar-ticker-track" id="topbarTickerTrack">
-        <span class="topbar-ticker-text" id="topbarTickerA"></span>
-        <span class="topbar-ticker-text" id="topbarTickerB" aria-hidden="true"></span>
+    <div class="topbar-ticker-row">
+      <span class="topbar-ticker-icon" aria-hidden="true">♪</span>
+      <div class="topbar-ticker-mask">
+        <div class="topbar-ticker-track" id="topbarTickerTrack">
+          <span class="topbar-ticker-text" id="topbarTickerA"></span>
+          <span class="topbar-ticker-text" id="topbarTickerB" aria-hidden="true"></span>
+        </div>
       </div>
     </div>
+    <p class="topbar-ticker-warn">YouTube Music 연동이라 광고가 나올 수 있어요 😢</p>
   </div>
   <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">
     <span class="sound-dot" aria-hidden="true"></span><span id="soundLabel">SOUND · ON</span>
@@ -201,7 +204,7 @@
   </section>
 
   <!-- opening BGM (로컬 오디오, 광고 없음) -->
-  <audio id="openingAudio" class="opening-audio" src="audio/opening.mp3" loop preload="auto" aria-hidden="true"></audio>
+  <audio id="openingAudio" class="opening-audio" src="audio/opening.mp3?v=2" loop preload="auto" aria-hidden="true"></audio>
 
   <!-- hidden YouTube audio host (OST BGM) -->
   <div class="yt-host" id="ytHost" aria-hidden="true">
@@ -296,7 +299,7 @@
 </div>
 
 <script src="vendor/html2canvas.min.js?v=13"></script>
-<script src="quotes.js?v=14"></script>
-<script src="app.js?v=19"></script>
+<script src="quotes.js?v=15"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>
