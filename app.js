@@ -593,7 +593,7 @@
     if (lm) lm.textContent = 'REEL 26 · SCENE ' + pad2(index + 1) + ' / ' + TOTAL;
 
     // OST BGM — 카드가 바뀌면 해당 영화 OST로 교체 (SOUND OFF면 무음 유지)
-    OstTicker.setTrack('Silent Night (Solo Piano) — Mystery Mammal');
+    OstTicker.setTrack('Debussy — Arabesque No. 1 (Music Box) · Gregor Quendel');
     OstTicker.setMuted(!Sound.isEnabled());
 
     updateModalCurrent();
