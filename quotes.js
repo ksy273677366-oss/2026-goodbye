@@ -184,48 +184,6 @@ window.YEAR_END_QUOTES = [
   },
   {
     id: 10,
-    title: '8월의 크리스마스',
-    titleEn: 'Christmas in August',
-    year: 1998,
-    lang: 'ko',
-    quote: [
-      '내 기억 속의 무수한 사진들처럼',
-      '사랑도 언젠가 추억으로 그친다는 것을',
-      '난 알고 있었습니다.',
-      '하지만 당신만은 추억이 되질 않았습니다.',
-      '사랑을 간직한 채 떠날 수 있게 해 준',
-      '당신께 고맙단 말을 남깁니다.'
-    ],
-    kr: null,
-    director: '허진호',
-    info: '시한을 선고받은 사진관 주인 정원과 주차단속원 다림이 보낸 여름. 이별을 담담히 준비하는 사람의 이야기.',
-    youtubeId: 'bE5eQYcqIz8',
-    ostTitle: '8월의 크리스마스 (Ending Title) — 조성우 (8월의 크리스마스)',
-    still: 'stills/10.jpg',
-    stillSource: 'TMDB'
-  },
-  {
-    id: 11,
-    title: '리틀 포레스트',
-    titleEn: 'Little Forest',
-    year: 2018,
-    lang: 'ko',
-    quote: [
-      '혜원이가 힘들 때마다 이곳의',
-      '흙냄새와 바람과 햇볕을 기억한다면,',
-      '언제든 다시 털고 일어날 수 있을 거라는 걸',
-      '엄마는 믿어.'
-    ],
-    kr: null,
-    director: '임순례',
-    info: '지친 도시 생활을 뒤로하고 고향에 돌아온 혜원이 사계절을 지내며 밥을 짓는다. 엄마의 편지와 오랜 친구들.',
-    youtubeId: '9dgtsqXbPIk',
-    ostTitle: '걷는 마음 — 융진 (리틀 포레스트)',
-    still: 'stills/11.jpg',
-    stillSource: 'TMDB'
-  },
-  {
-    id: 12,
     title: '벌새',
     titleEn: 'House of Hummingbird',
     year: 2018,
@@ -248,28 +206,7 @@ window.YEAR_END_QUOTES = [
     stillSource: 'TMDB'
   },
   {
-    id: 13,
-    title: '화양연화',
-    titleEn: 'In the Mood for Love',
-    year: 2000,
-    lang: 'ko',
-    quote: [
-      '옛날에는 남에게 말 못 할 비밀이 있으면',
-      '산에 올라가 나무를 찾고,',
-      '그 나무에 구멍을 뚫어 비밀을 속삭인 다음',
-      '흙으로 덮었대.',
-      '그리고 그 비밀을 영원히 거기 두는 거야.'
-    ],
-    kr: null,
-    director: '왕가위',
-    info: '1962년 홍콩. 이웃집에 이사 온 주 씨와 수 부인은 서로의 배우자가 품은 마음을 알게 된다. 닿을 듯 닿지 않는 사랑.',
-    youtubeId: '39Qdzx_Ge-g',
-    ostTitle: 'Yumeji\'s Theme — Shigeru Umebayashi (화양연화)',
-    still: 'stills/13.jpg',
-    stillSource: 'FilmGrab'
-  },
-  {
-    id: 14,
+    id: 11,
     title: '러브레터',
     titleEn: 'Love Letter',
     year: 1995,
@@ -284,30 +221,19 @@ window.YEAR_END_QUOTES = [
     stillSource: 'TMDB'
   },
   {
-    id: 15,
-    title: '퍼펙트 데이즈',
-    titleEn: 'Perfect Days',
-    year: 2023,
-    lang: 'en',
-    quote: ['Next time is next time. Now is now.'],
-    kr: ['다음은 다음이고, 지금은 지금이야.'],
-    director: '빔 벤더스',
-    info: '도쿄에서 공중화장실을 청소하며 하루를 살아가는 히라야마. 음악과 책, 나무 그림자, 그리고 매일의 작은 빛.',
-    youtubeId: '9wxI4KK9ZYo',
-    ostTitle: 'Perfect Day — Lou Reed (퍼펙트 데이즈)',
-    still: 'stills/15.jpg',
-    stillSource: 'FilmGrab'
-  },
-  {
-    id: 16,
+    id: 12,
     title: '시네마 천국',
     titleEn: 'Cinema Paradiso',
     year: 1988,
     lang: 'en',
-    quote: ["Life isn't like in the movies. Life... is much harder."],
+    quote: [
+      'Whatever you end up doing, love it.',
+      'The way you loved the projection booth',
+      'when you were a little squirt.'
+    ],
     kr: [
-      '인생은 영화처럼 흐르지 않아.',
-      '인생은… 훨씬 더 힘들지.'
+      '네가 어떤 일을 하든, 그 일을 사랑하라.',
+      '어릴 적 영사실을 사랑했던 것처럼.'
     ],
     director: '주세페 토르나토레',
     info: '어린 토토와 영사기사 알프레도의 우정, 그리고 영화가 사라져 가는 작은 마을. 영화에 보내는 가장 다정한 편지.',
@@ -317,35 +243,18 @@ window.YEAR_END_QUOTES = [
     stillSource: 'FilmGrab'
   },
   {
-    id: 17,
-    title: '해리가 샐리를 만났을 때',
-    titleEn: 'When Harry Met Sally...',
-    year: 1989,
-    lang: 'en',
-    quote: ['… when you realize you want to spend the rest of your life with somebody, you want the rest of your life to start as soon as possible.'],
-    kr: [
-      '…평생을 함께하고 싶다는 걸 깨닫는 순간,',
-      '남은 인생이 그날 바로',
-      '시작됐으면 싶어져.'
-    ],
-    director: '롭 라이너',
-    info: '대학을 졸업하던 날 처음 만난 두 사람이 십이 년에 걸쳐 티격태격하며 사랑을 알아 간다. 새해 전야의 카운트다운.',
-    youtubeId: '_UnQOfPwZfs',
-    ostTitle: 'It Had to Be You — Harry Connick Jr. (해리가 샐리를 만났을 때)',
-    still: 'stills/17.jpg',
-    stillSource: 'TMDB'
-  },
-  {
-    id: 18,
+    id: 13,
     title: '러브 액추얼리',
     titleEn: 'Love Actually',
     year: 2003,
     lang: 'en',
-    quote: ["If you look for it, I've got a sneaky feeling you'll find that love actually is all around."],
+    quote: [
+      'And to be honest, despite all my complaining,',
+      'we have had a wonderful life.'
+    ],
     kr: [
-      '찾아보려고 하면,',
-      '사랑은 사실 어디에나 있다는',
-      '느낌이 들 거예요.'
+      '솔직히 말해서, 내가 늘 투덜댔어도',
+      '우리 참 멋진 시간을 보냈어.'
     ],
     director: '리처드 커티스',
     info: '크리스마스가 다가오는 런던의 열 가닥 사랑 이야기. 공항에 내리는 사람들을 보며 나누는 첫 독백.',
@@ -355,30 +264,20 @@ window.YEAR_END_QUOTES = [
     stillSource: 'TMDB'
   },
   {
-    id: 19,
-    title: '카사블랑카',
-    titleEn: 'Casablanca',
-    year: 1942,
-    lang: 'en',
-    quote: ["We'll always have Paris."],
-    kr: ['우리에겐 언제나 파리가 있을 거야.'],
-    director: '마이클 커티즈',
-    info: '2차 세계대전의 모로코 카사블랑카. 카페 아메리킨의 릭 앞에 잊지 못한 옛 사랑 일자가 나타난다.',
-    youtubeId: 'JBRg0JCAgZg',
-    ostTitle: 'As Time Goes By — Dooley Wilson (카사블랑카)',
-    still: 'stills/19.jpg',
-    stillSource: 'FilmGrab'
-  },
-  {
-    id: 20,
+    id: 14,
     title: '그린 북',
     titleEn: 'Green Book',
     year: 2018,
     lang: 'en',
-    quote: ['The world is full of lonely people afraid to make the first move.'],
+    quote: [
+      'Don\'t wait for him, Doc.',
+      'The world\'s full of lonely people',
+      'afraid to make the first move.'
+    ],
     kr: [
+      '기다리지 마요, 박사님.',
       '세상은 먼저 손 내미는 걸 두려워하는',
-      '외로운 사람들로 가득하지.'
+      '외로운 사람들로 가득하니까요.'
     ],
     director: '피터 패럴리',
     info: '흑인 피아니스트 셜리와 이탈리아계 운전기사 토니가 미국 남부를 달린 실화 바탕 이야기. 편견을 넘어선 우정.',
@@ -388,25 +287,7 @@ window.YEAR_END_QUOTES = [
     stillSource: 'TMDB'
   },
   {
-    id: 21,
-    title: '인터스텔라',
-    titleEn: 'Interstellar',
-    year: 2014,
-    lang: 'en',
-    quote: ['Love is the one thing that transcends time and space.'],
-    kr: [
-      '사랑은 시간과 공간을 초월하는',
-      '유일한 것이야.'
-    ],
-    director: '크리스토퍼 놀란',
-    info: '지구를 떠나 인류의 새 터전을 찾아 나선 쿠퍼 일행. 아들과 딸을 향한 아버지의 시간.',
-    youtubeId: 'JuSsvM8B4Jc',
-    ostTitle: 'Cornfield Chase — Hans Zimmer (인터스텔라)',
-    still: 'stills/21.jpg',
-    stillSource: 'FilmGrab'
-  },
-  {
-    id: 22,
+    id: 15,
     title: '라라랜드',
     titleEn: 'La La Land',
     year: 2016,
@@ -424,7 +305,7 @@ window.YEAR_END_QUOTES = [
     stillSource: 'FilmGrab'
   },
   {
-    id: 23,
+    id: 16,
     title: '소울',
     titleEn: 'Soul',
     year: 2020,
@@ -452,7 +333,7 @@ window.YEAR_END_QUOTES = [
     stillSource: 'FilmGrab'
   },
   {
-    id: 24,
+    id: 17,
     title: '굿 윌 헌팅',
     titleEn: 'Good Will Hunting',
     year: 1997,
@@ -467,7 +348,7 @@ window.YEAR_END_QUOTES = [
     stillSource: 'FilmGrab'
   },
   {
-    id: 25,
+    id: 18,
     title: '플립',
     titleEn: 'Flipped',
     year: 2010,
@@ -492,44 +373,7 @@ window.YEAR_END_QUOTES = [
     stillSource: 'TMDB'
   },
   {
-    id: 26,
-    title: '미드나잇 인 파리',
-    titleEn: 'Midnight in Paris',
-    year: 2011,
-    lang: 'en',
-    quote: ['Nostalgia is denial — denial of the painful present.'],
-    kr: [
-      '향수는 부정이야.',
-      '고통스러운 현재에 대한 부정이지.'
-    ],
-    director: '우디 앨런',
-    info: '자정이 되면 1920년대 파리로 시간 여행하는 시나리오 작가 길. 어느 시대가 진짜 ‘황금기’인지 묻는다.',
-    youtubeId: 'NyDz4Okg-Hs',
-    ostTitle: 'Si tu vois ma mère (Slow) — Sidney Bechet (미드나잇 인 파리)',
-    still: 'stills/26.jpg',
-    stillSource: 'TMDB'
-  },
-  {
-    id: 27,
-    title: '그랜드 부다페스트 호텔',
-    titleEn: 'The Grand Budapest Hotel',
-    year: 2014,
-    lang: 'en',
-    quote: ['You see, there are still faint glimmers of civilization left in this barbaric slaughterhouse that was once known as humanity.'],
-    kr: [
-      '보세요, 한때 인류라 불리던',
-      '이 야만적인 도살장에도',
-      '아직 문명의 희미한 빛은 남아 있답니다.'
-    ],
-    director: '웨스 앤더슨',
-    info: '전설적인 호텔 지배인 무스타파와 로비 보이 제로의 유산과 모험. 화려한 색채와 시적인 유머.',
-    youtubeId: '3bF0WciTZzg',
-    ostTitle: 'Mr. Moustafa (Piano Cover) — Alexandre Desplat (그랜드 부다페스트 호텔)',
-    still: 'stills/27.jpg',
-    stillSource: 'FilmGrab'
-  },
-  {
-    id: 28,
+    id: 19,
     title: '코코',
     titleEn: 'Coco',
     year: 2017,
@@ -553,7 +397,7 @@ window.YEAR_END_QUOTES = [
     stillSource: 'FilmGrab'
   },
   {
-    id: 29,
+    id: 20,
     title: '포레스트 검프',
     titleEn: 'Forrest Gump',
     year: 1994,
@@ -575,7 +419,7 @@ window.YEAR_END_QUOTES = [
     stillSource: 'FilmGrab'
   },
   {
-    id: 30,
+    id: 21,
     title: '빅 피쉬',
     titleEn: 'Big Fish',
     year: 2003,
@@ -597,7 +441,7 @@ window.YEAR_END_QUOTES = [
     stillSource: 'FilmGrab'
   },
   {
-    id: 31,
+    id: 22,
     title: '메멘토',
     titleEn: 'Memento',
     year: 2000,
@@ -616,7 +460,7 @@ window.YEAR_END_QUOTES = [
     stillSource: 'FilmGrab'
   },
   {
-    id: 32,
+    id: 23,
     title: '캐스트 어웨이',
     titleEn: 'Cast Away',
     year: 2000,
@@ -640,7 +484,7 @@ window.YEAR_END_QUOTES = [
     stillSource: 'TMDB'
   },
   {
-    id: 33,
+    id: 24,
     title: '뉴욕의 연인들',
     titleEn: "New Year's Eve",
     year: 2011,
