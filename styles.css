@@ -376,14 +376,14 @@ main{position:relative;z-index:3}
 }
 .seal-icon{
   position:relative;z-index:1;
-  width:21px;height:21px;
-  color:rgba(246,233,223,.86);
-  filter:drop-shadow(0 1px 0.6px rgba(60,12,8,.55)) drop-shadow(0 -0.5px 0 rgba(255,230,220,.2));
-  transform:translateY(0.5px);
+  width:24px;height:24px;
+  color:rgba(246,233,223,.9);
+  filter:drop-shadow(0 1px 0.7px rgba(55,10,6,.62)) drop-shadow(0 -0.45px 0 rgba(255,235,225,.24));
+  transform:translateY(-0.5px);
 }
 @media (min-width:720px){
   .seal{right:26px;bottom:22px;width:54px;height:54px;font-size:12px}
-  .seal-icon{width:24px;height:24px}
+  .seal-icon{width:28px;height:28px}
   .sleeve-inner{padding:18px 20px 16px}
   .sleeve-top{font-size:8.5px}
   .sleeve-caption{font-size:8px}

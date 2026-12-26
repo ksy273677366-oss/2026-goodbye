@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Gowun+Batang:wght@400;700&amp;family=JetBrains+Mono:wght@300;400;500&amp;family=Noto+Sans+KR:wght@300;400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=27">
+<link rel="stylesheet" href="styles.css?v=28">
 </head>
 <body>
 
@@ -100,12 +100,17 @@
             </div>
           </div>
           <div class="seal" aria-hidden="true">
-            <svg class="seal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="9.5" width="18" height="10.5" rx="1.6"/>
-              <path d="M3 10L20.2 5.4L19.1 2.4L2.6 6.8Z"/>
-              <path d="M7.2 5.6L9.4 8.3"/>
-              <path d="M12.2 4.3L14.4 7"/>
-              <path d="M17.2 3L18.9 5.3"/>
+            <svg class="seal-icon" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+              <!-- Top clap arm (tilted open, solid slate with slanted cutout stripes) -->
+              <g transform="rotate(-14 5 11.5)">
+                <path fill-rule="evenodd" d="M4.5 7.2h22.5v4.3H4.5V7.2zm3.2.6h2.7l-1.9 3.1H5.8l1.9-3.1zm5.4 0h2.7l-1.9 3.1h-2.7l1.9-3.1zm5.4 0h2.7l-1.9 3.1h-2.7l1.9-3.1zm5.2 0h2.4l-1.8 3.1h-2.5l1.9-3.1z"/>
+              </g>
+              <!-- Hinge plate & rivet -->
+              <rect x="4.5" y="11.4" width="3.8" height="3.2" opacity=".95"/>
+              <!-- Main lower board with crisp slate dividers & solid bar -->
+              <path fill-rule="evenodd" d="M4.5 13h23v12.8a.6.6 0 0 1-.6.6H5.1a.6.6 0 0 1-.6-.6V13zm1.6 1.4v2.3h19.8v-2.3H6.1zm2.8.3h2.7l-1.9 1.7H7l1.9-1.7zm5.4 0H17l-1.9 1.7h-2.7l1.9-1.7zm5.4 0h2.7l-1.9 1.7h-2.7l1.9-1.7zm-13.6 3.5h19.8v1.1H6.1v-1.1zm0 2.5h9.2v4.3H6.1v-4.3zm10.6 0h9.2v4.3h-9.2v-4.3z"/>
+              <!-- Tiny rivet dot -->
+              <circle cx="6.2" cy="12.6" r=".85" fill="#9a2f23"/>
             </svg>
           </div>
         </div>
