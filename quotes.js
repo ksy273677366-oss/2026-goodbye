@@ -168,7 +168,7 @@ window.YEAR_END_QUOTES = [
     info: '산에서 벌어진 추락사를 조사하는 형사 해준과 피해자의 아내 서래. 수사와 마음 사이에서 흔들리는 두 사람.',
     youtubeId: 'PAKzo_k_cp8',
     ostTitle: 'Seorae (Ending Theme) — 조영욱 (헤어질 결심)',
-    still: 'stills/09.jpg',
+    still: 'stills/09.jpg?v=2',
     stillSource: 'KMDb'
   },
   {
