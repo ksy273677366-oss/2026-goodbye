@@ -1385,7 +1385,7 @@
           '<div class="pc-divider"><span class="pc-div-line"></span><span class="pc-div-star">✦</span><span class="pc-div-line"></span></div>' +
 
           '<div class="pc-letter">' +
-            '<p class="pc-letter-body">올 한 해 곁에 있어 줘서 정말 고마웠어요.<br>다가오는 2027년도 다정하고<br>무사한 날들만 가득하길 바랍니다.</p>' +
+            '<p class="pc-letter-body">올 한 해 함께해 줘서 정말 고마웠어요.<br>다가오는 2027년도 다정하고<br>무사한 날들만 가득하길 바랍니다.</p>' +
           '</div>' +
 
           '<footer class="pc-foot">' +
