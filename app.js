@@ -1326,9 +1326,7 @@
       const q = QUOTES[currentIndex];
       if (!q) throw new Error('no quote');
 
-      const esc = escapeHtml;
       const isLatin = q.lang !== 'kr' && q.lang !== 'ja';
-      const mainLines = Array.isArray(q.quote) ? q.quote.join('<br>') : esc(q.quote);
       const quoteClass = isLatin ? 'pc-quote is-en' : (q.lang === 'ja' ? 'pc-quote is-ja' : 'pc-quote is-kr');
       const mainQuoteHtml = Array.isArray(q.quote)
         ? q.quote.map(function (ln) { return esc(ln); }).join('<br>')
