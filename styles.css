@@ -620,21 +620,21 @@ main{position:relative;z-index:3}
   display:flex;flex-direction:column;align-items:flex-end;gap:2px;
 }
 .pc-sign-when{
-  font-family:var(--kr);font-size:9px;letter-spacing:.08em;
-  color:rgba(28,26,23,.5);
+  font-family:var(--kr);font-size:8px;letter-spacing:.08em;
+  color:rgba(28,26,23,.45);
 }
 .pc-sign-name{
-  font-family:var(--mono);font-size:10px;letter-spacing:.22em;
-  color:#1c1a17;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;
+  color:rgba(28,26,23,.72);
 }
 .pc-seal{
-  width:24px;height:24px;border-radius:50%;
+  width:38px;height:38px;border-radius:50%;
   background:#a33225;
   display:flex;align-items:center;justify-content:center;
   transform:rotate(-8deg);
   color:#f4efe6;
 }
-.pc-seal svg{width:15px;height:15px;display:block;fill:#f4efe6}
+.pc-seal svg{width:24px;height:24px;display:block;fill:#f4efe6}
 
 /* 긴 대사 자동 축소 */
 .postcard-export.is-tight-1 .pc-title-block{margin-top:16px}
@@ -1194,16 +1194,16 @@ main{position:relative;z-index:3}
 
 /* footer */
 .site-foot{
-  display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;
-  padding:26px 20px 34px;
+  display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;
+  padding:18px 20px 26px;
   background:#09090a;
-  border-top:1px solid rgba(234,229,220,.08);
-  font-family:var(--mono);font-size:7.5px;letter-spacing:.18em;color:rgba(142,136,127,.66);
+  border-top:1px solid rgba(234,229,220,.06);
+  font-family:var(--mono);font-size:6.5px;letter-spacing:.16em;color:rgba(142,136,127,.46);
   text-transform:uppercase;text-align:center;
 }
 .foot-credit{
-  flex:0 0 100%;margin:6px 0 0;max-width:60ch;
-  font-family:var(--kr);font-size:10px;letter-spacing:0;line-height:1.7;color:rgba(142,136,127,.55);
+  flex:0 0 100%;margin:4px 0 0;max-width:60ch;
+  font-family:var(--kr);font-size:8px;letter-spacing:0;line-height:1.6;color:rgba(142,136,127,.38);
   text-transform:none;
 }
 
