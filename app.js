@@ -1348,9 +1348,6 @@
       const year = q.year || '';
       const metaTitle = titleKo + (titleEn ? '  ·  ' + titleEn : '') + (year ? ' (' + year + ')' : '');
 
-      const srcSealSvg = document.querySelector('#sleeve .seal .seal-icon');
-      const sealMarkup = srcSealSvg ? srcSealSvg.outerHTML : '';
-
       const postcard = document.createElement('div');
       postcard.className = 'postcard-export';
       postcard.innerHTML =
@@ -1393,7 +1390,7 @@
               '<span class="pc-sign-when">한 해의 끝에서</span>' +
               '<span class="pc-sign-name">SEO-YOUNG</span>' +
             '</div>' +
-            '<div class="pc-seal">' + sealMarkup + '</div>' +
+            '<div class="pc-seal"><img class="pc-seal-img" src="wax-seal.png?v=1" crossorigin="anonymous" alt=""></div>' +
           '</footer>' +
         '</div>';
 
@@ -1404,14 +1401,17 @@
       document.body.appendChild(host);
 
       const waitImg = postcard.querySelector('.pc-still-img');
-      const readyImg = (waitImg && waitImg.getAttribute('src'))
-        ? new Promise(function (resolve) {
-            if (waitImg.complete && waitImg.naturalWidth > 0) { resolve(); return; }
-            waitImg.addEventListener('load', resolve, { once: true });
-            waitImg.addEventListener('error', resolve, { once: true });
-            setTimeout(resolve, 2500);
-          })
-        : Promise.resolve();
+      const waitSeal = postcard.querySelector('.pc-seal-img');
+      function waitOne(el) {
+        if (!el || !el.getAttribute('src')) return Promise.resolve();
+        if (el.complete && el.naturalWidth > 0) return Promise.resolve();
+        return new Promise(function (resolve) {
+          el.addEventListener('load', resolve, { once: true });
+          el.addEventListener('error', resolve, { once: true });
+          setTimeout(resolve, 2500);
+        });
+      }
+      const readyImg = Promise.all([waitOne(waitImg), waitOne(waitSeal)]);
 
       return readyImg.then(function () {
         const frame = postcard.querySelector('.pc-frame');
