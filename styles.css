@@ -628,13 +628,13 @@ main{position:relative;z-index:3}
   color:#1c1a17;
 }
 .pc-seal{
-  width:44px;height:44px;border-radius:50%;
+  width:24px;height:24px;border-radius:50%;
   background:#a33225;
   display:flex;align-items:center;justify-content:center;
   transform:rotate(-8deg);
   color:#f4efe6;
 }
-.pc-seal svg{width:28px;height:28px;display:block;fill:#f4efe6}
+.pc-seal svg{width:15px;height:15px;display:block;fill:#f4efe6}
 
 /* 긴 대사 자동 축소 */
 .postcard-export.is-tight-1 .pc-title-block{margin-top:16px}
