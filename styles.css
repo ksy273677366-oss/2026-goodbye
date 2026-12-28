@@ -510,18 +510,21 @@ main{position:relative;z-index:3}
 .letter-card.is-capturing .still{margin-top:16px}
 .letter-card.is-capturing .still-img{max-height:290px}
 .letter-card.is-capturing .film-info{margin-top:12px}
+.letter-card.is-capturing .personal-note{margin-top:14px;padding-top:12px;font-size:12px;line-height:1.7}
 /* 긴 대사도 1080×1920 안에 다 들어가도록 단계적으로 줄임 */
 .letter-card.is-capturing.cap-tight-1 .quote.q-en{font-size:28px}
 .letter-card.is-capturing.cap-tight-1 .quote.q-kr{font-size:18.5px}
 .letter-card.is-capturing.cap-tight-1 .quote.q-ja{font-size:20px}
 .letter-card.is-capturing.cap-tight-1 .q-trans-text{font-size:13px;line-height:1.7}
 .letter-card.is-capturing.cap-tight-1 .still-img{max-height:240px}
+.letter-card.is-capturing.cap-tight-1 .personal-note{font-size:11.5px;line-height:1.65;margin-top:12px;padding-top:10px}
 .letter-card.is-capturing.cap-tight-2 .quote.q-en{font-size:23px}
 .letter-card.is-capturing.cap-tight-2 .quote.q-kr{font-size:16.5px;line-height:1.6}
 .letter-card.is-capturing.cap-tight-2 .quote.q-ja{font-size:18px}
 .letter-card.is-capturing.cap-tight-2 .q-trans-text{font-size:12px;line-height:1.65}
 .letter-card.is-capturing.cap-tight-2 .still-img{max-height:190px}
 .letter-card.is-capturing.cap-tight-2 .still-cap{display:none}
+.letter-card.is-capturing.cap-tight-2 .personal-note{font-size:11px;line-height:1.58;margin-top:10px;padding-top:9px}
 .letter-world.is-entered .letter-card{animation:unfoldIn .95s var(--ease) both}
 @keyframes unfoldIn{
   0%{opacity:0;transform:translateY(38px) rotateX(-16deg) scale(.955)}
@@ -664,9 +667,31 @@ main{position:relative;z-index:3}
   color:var(--ink-2);
 }
 
+/* personal year-end note — warm 1-2 lines above signature */
+.personal-note{
+  margin:18px 0 0;
+  padding-top:14px;
+  border-top:1px solid var(--paper-line);
+  font-family:var(--kr);
+  font-size:12.5px;
+  line-height:1.78;
+  letter-spacing:-.01em;
+  color:var(--ink);
+  word-break:keep-all;
+}
+.personal-note-en{
+  display:inline-block;
+  margin-top:3px;
+  font-family:var(--display),var(--kr);
+  font-style:italic;
+  font-size:14.5px;
+  letter-spacing:.01em;
+  color:var(--ink);
+}
+
 /* signature row — small and quiet, one-line credit */
 .note-sign{
-  margin-top:17px;
+  margin-top:14px;
   display:flex;justify-content:flex-end;align-items:center;gap:9px;
 }
 .sign-text{display:flex;flex-direction:column;align-items:flex-end;gap:1px}

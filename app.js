@@ -1549,25 +1549,6 @@
     bindStill();
     OpeningBgm.init();
 
-    Roll.init();
-    refreshCredits();
-    updateStatus(false, false);
-    if (SHARED) {
-      syncRemote();
-      setInterval(function () { if (!document.hidden) syncRemote(); }, 15000);
-    }
-    $('#signForm').addEventListener('submit', onAddCredit);
-    $('#nameInput').addEventListener('input', function () { clearFieldError($('#nameInput'), '#nameHint'); });
-    $('#msgInput').addEventListener('input', function () { clearFieldError($('#msgInput'), '#msgHint'); });
-    $('#msgInput').addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        $('#signForm').requestSubmit ? $('#signForm').requestSubmit() : $('#addBtn').click();
-      }
-    });
-    $('#resetBtn').addEventListener('click', onResetClick);
-
-    initTimecode();
     initReveal();
   }
 
