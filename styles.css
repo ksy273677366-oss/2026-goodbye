@@ -492,117 +492,176 @@ main{position:relative;z-index:3}
 .letter-card.is-capturing{transform:none !important;opacity:1 !important}
 .letter-card.is-capturing .still-img{opacity:1 !important}
 .letter-card.is-capturing{box-shadow:inset 0 0 0 1px rgba(27,26,23,.14) !important}
-/* JPG 저장 — 인스타 스토리 9:16 (1080×1920) 전용 연하장 포스터 레이아웃 */
-.export-poster{
+/* JPG 저장 — 인스타 스토리 9:16 (1080×1920) 전용 단일 엽서형 연하장 */
+.postcard-export{
   position:relative;
   width:540px;height:960px;
-  padding:38px 30px 30px;
-  display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;
-  background:linear-gradient(180deg, #171618 0%, #0e0e10 46%, #141315 100%);
-  overflow:hidden;
+  padding:22px;
+  background:#f4efe6;
+  color:#1c1a17;
   box-sizing:border-box;
   font-family:var(--kr);
+  overflow:hidden;
 }
-.export-flake{
-  position:absolute;border-radius:50%;
-  background:#f2ede4;pointer-events:none;
-}
-.export-head{
-  position:relative;z-index:2;
-  text-align:center;flex:none;
-  padding-bottom:18px;
-}
-.export-meta{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:0 4px 10px;
-  border-bottom:1px solid rgba(234,229,220,.14);
-  font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;
-  color:rgba(234,229,220,.62);
-}
-.export-title{
-  margin-top:14px;
-  font-family:var(--display);font-style:italic;font-weight:400;
-  font-size:40px;line-height:1.15;letter-spacing:-.01em;
-  color:#f2ede4;
-}
-.export-dot{color:#b03a2e;font-style:normal}
-.export-sub{
-  margin-top:12px;
-  font-family:var(--kr);font-size:11.5px;letter-spacing:.02em;
-  color:rgba(234,229,220,.72);
-}
-.export-body{
-  position:relative;z-index:2;
-  flex:1;min-height:0;
-  display:flex;align-items:center;justify-content:center;
-}
-.export-foot{
-  position:relative;z-index:2;
-  flex:none;
-  display:flex;align-items:center;justify-content:center;gap:12px;
-  padding-top:16px;
-}
-.export-foot-line{
-  flex:1;height:1px;background:rgba(234,229,220,.16);
-}
-.export-foot-text{
-  font-family:var(--mono);font-size:8px;letter-spacing:.2em;
-  color:rgba(234,229,220,.56);white-space:nowrap;
-}
-
-.letter-card.is-capturing{
+.pc-frame{
   position:relative;
-  width:100%;max-height:100%;
-  padding:22px 26px 18px;
-  display:flex;flex-direction:column;overflow:hidden;
-  background:#f2ede4;
-  border-radius:2px;
-  border:1px solid rgba(27,26,23,.14);
-  box-shadow:0 22px 48px rgba(0,0,0,.55) !important;
+  width:100%;height:100%;
+  padding:32px 34px 28px;
+  border:1px solid rgba(28,26,23,.18);
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  text-align:center;
   box-sizing:border-box;
 }
-.letter-card.is-capturing .export-seal{
-  position:absolute;right:18px;bottom:34px;left:auto;top:auto;
-  width:42px;height:42px;transform:rotate(-8deg);
+.pc-corner{
+  position:absolute;width:14px;height:14px;
+  border-color:rgba(163,50,37,.45);border-style:solid;
   pointer-events:none;
-  background:#a33225;
-  border-radius:50%;
-  opacity:1;
 }
-.letter-card.is-capturing .card-head,.letter-card.is-capturing .pips,.letter-card.is-capturing .card-foot{flex:none}
-.letter-card.is-capturing .dear{margin-top:8px}
-.letter-card.is-capturing .note-sign{margin-top:10px;padding-right:48px}
-.letter-card.is-capturing .card-foot{margin-top:12px}
-.letter-card.is-capturing .film-text{display:none !important}
-.letter-card.is-capturing .quote-zone{margin-top:14px}
-.letter-card.is-capturing .quote.q-en{font-size:27px;line-height:1.25}
-.letter-card.is-capturing .quote.q-kr{font-size:18px;line-height:1.58}
-.letter-card.is-capturing .q-trans{margin-top:10px}
-.letter-card.is-capturing .q-trans-text{font-size:12.5px;line-height:1.65}
-.letter-card.is-capturing .q-cite{margin-top:10px}
-.letter-card.is-capturing .card-rule{margin-top:12px}
-.letter-card.is-capturing .still{margin-top:12px}
-.letter-card.is-capturing .still-img{max-height:220px}
-.letter-card.is-capturing .film-info{margin-top:10px}
-.letter-card.is-capturing .personal-note{margin-top:11px;padding-top:10px;padding-right:44px;font-size:11.5px;line-height:1.65}
-.letter-card.is-capturing .personal-note-en{font-size:13.5px;margin-top:2px}
-/* 긴 대사도 포스터 중앙 엽서 안에 다 들어가도록 단계적으로 줄임 */
-.letter-card.is-capturing.cap-tight-1{padding:18px 24px 14px}
-.letter-card.is-capturing.cap-tight-1 .quote.q-en{font-size:23px}
-.letter-card.is-capturing.cap-tight-1 .quote.q-kr{font-size:16px;line-height:1.52}
-.letter-card.is-capturing.cap-tight-1 .quote.q-ja{font-size:18px}
-.letter-card.is-capturing.cap-tight-1 .q-trans-text{font-size:11.5px;line-height:1.58}
-.letter-card.is-capturing.cap-tight-1 .still-img{max-height:185px}
-.letter-card.is-capturing.cap-tight-1 .still-cap{display:none}
-.letter-card.is-capturing.cap-tight-1 .personal-note{font-size:11px;line-height:1.56;margin-top:9px;padding-top:8px}
-.letter-card.is-capturing.cap-tight-2{padding:15px 22px 12px}
-.letter-card.is-capturing.cap-tight-2 .quote.q-en{font-size:19.5px;line-height:1.22}
-.letter-card.is-capturing.cap-tight-2 .quote.q-kr{font-size:14.5px;line-height:1.48}
-.letter-card.is-capturing.cap-tight-2 .quote.q-ja{font-size:16px}
-.letter-card.is-capturing.cap-tight-2 .q-trans-text{font-size:11px;line-height:1.5}
-.letter-card.is-capturing.cap-tight-2 .still-img{max-height:150px}
-.letter-card.is-capturing.cap-tight-2 .still-cap{display:none}
-.letter-card.is-capturing.cap-tight-2 .personal-note{font-size:10.5px;line-height:1.5;margin-top:8px;padding-top:7px}
+.pc-corner--tl{top:7px;left:7px;border-width:1px 0 0 1px}
+.pc-corner--tr{top:7px;right:7px;border-width:1px 1px 0 0}
+.pc-corner--bl{bottom:7px;left:7px;border-width:0 0 1px 1px}
+.pc-corner--br{bottom:7px;right:7px;border-width:0 1px 1px 0}
+
+.pc-top{
+  width:100%;
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(28,26,23,.12);
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;
+  color:rgba(28,26,23,.54);
+  flex:none;
+}
+.pc-title-block{
+  flex:none;
+  margin-top:26px;
+}
+.pc-title-eyebrow{
+  font-family:var(--mono);font-size:7.5px;letter-spacing:.28em;
+  color:rgba(28,26,23,.48);
+}
+.pc-title{
+  margin-top:8px;
+  font-family:var(--display);font-style:italic;font-weight:400;
+  font-size:44px;line-height:1.12;letter-spacing:-.01em;
+  color:#1c1a17;
+}
+.pc-dot{color:#a33225;font-style:normal}
+
+.pc-still{
+  flex:none;width:100%;margin:22px 0 0;
+}
+.pc-still-box{
+  width:100%;
+  background:#1b1a17;
+  padding:4px;
+  box-sizing:border-box;
+}
+.pc-still-img{
+  display:block;width:100%;height:224px;object-fit:cover;object-position:50% 40%;
+}
+.pc-still-cap{
+  margin-top:9px;
+  font-family:var(--mono),var(--kr);font-size:8.5px;letter-spacing:.12em;
+  color:rgba(28,26,23,.56);
+}
+
+.pc-quote-block{
+  flex:none;width:100%;
+  margin:22px 0 0;
+  padding:0 8px;
+  box-sizing:border-box;
+}
+.pc-quote{
+  margin:0;
+  font-family:var(--display);font-style:italic;font-weight:400;
+  font-size:27px;line-height:1.28;letter-spacing:-.005em;
+  color:#1c1a17;
+  word-break:keep-all;
+}
+.pc-quote.is-kr{
+  font-family:var(--kr);font-style:normal;font-weight:400;
+  font-size:18.5px;line-height:1.68;letter-spacing:-.015em;
+}
+.pc-quote.is-ja{
+  font-family:var(--kr);font-style:normal;font-weight:400;
+  font-size:19px;line-height:1.6;
+}
+.pc-kr{
+  margin:12px 0 0;
+  font-family:var(--kr);font-size:13px;line-height:1.72;letter-spacing:-.01em;
+  color:rgba(28,26,23,.74);
+  word-break:keep-all;
+}
+
+.pc-divider{
+  flex:none;width:62%;margin:22px auto 0;
+  display:flex;align-items:center;gap:12px;
+}
+.pc-div-line{flex:1;height:1px;background:rgba(28,26,23,.18)}
+.pc-div-star{font-size:9px;color:#a33225;line-height:1}
+
+.pc-letter{
+  flex:none;width:100%;margin-top:20px;
+}
+.pc-letter-body{
+  margin:0;
+  font-family:var(--kr);font-size:13.5px;line-height:1.88;letter-spacing:-.01em;
+  color:rgba(28,26,23,.86);
+  word-break:keep-all;
+}
+
+.pc-foot{
+  flex:none;width:100%;
+  margin-top:auto;
+  padding-top:20px;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+}
+.pc-sign{
+  display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+}
+.pc-sign-when{
+  font-family:var(--kr);font-size:9px;letter-spacing:.08em;
+  color:rgba(28,26,23,.5);
+}
+.pc-sign-name{
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+  color:#1c1a17;
+}
+.pc-seal{
+  width:44px;height:44px;border-radius:50%;
+  background:#a33225;
+  display:flex;align-items:center;justify-content:center;
+  transform:rotate(-8deg);
+  color:#f4efe6;
+}
+.pc-seal svg{width:28px;height:28px;display:block;fill:#f4efe6}
+
+/* 긴 대사 자동 축소 */
+.postcard-export.is-tight-1 .pc-title-block{margin-top:16px}
+.postcard-export.is-tight-1 .pc-title{font-size:38px}
+.postcard-export.is-tight-1 .pc-still{margin-top:16px}
+.postcard-export.is-tight-1 .pc-still-img{height:192px}
+.postcard-export.is-tight-1 .pc-quote-block{margin-top:16px}
+.postcard-export.is-tight-1 .pc-quote.is-en{font-size:23px;line-height:1.25}
+.postcard-export.is-tight-1 .pc-quote.is-kr{font-size:16.5px;line-height:1.58}
+.postcard-export.is-tight-1 .pc-kr{font-size:12px;line-height:1.62;margin-top:9px}
+.postcard-export.is-tight-1 .pc-divider{margin-top:15px}
+.postcard-export.is-tight-1 .pc-letter{margin-top:14px}
+.postcard-export.is-tight-1 .pc-letter-body{font-size:12.5px;line-height:1.76}
+
+.postcard-export.is-tight-2 .pc-frame{padding:24px 28px 22px}
+.postcard-export.is-tight-2 .pc-title-block{margin-top:12px}
+.postcard-export.is-tight-2 .pc-title{font-size:34px}
+.postcard-export.is-tight-2 .pc-still{margin-top:12px}
+.postcard-export.is-tight-2 .pc-still-img{height:164px}
+.postcard-export.is-tight-2 .pc-quote-block{margin-top:12px}
+.postcard-export.is-tight-2 .pc-quote.is-en{font-size:20px;line-height:1.22}
+.postcard-export.is-tight-2 .pc-quote.is-kr{font-size:15px;line-height:1.5}
+.postcard-export.is-tight-2 .pc-kr{font-size:11px;line-height:1.54;margin-top:8px}
+.postcard-export.is-tight-2 .pc-divider{margin-top:12px}
+.postcard-export.is-tight-2 .pc-letter{margin-top:11px}
+.postcard-export.is-tight-2 .pc-letter-body{font-size:11.5px;line-height:1.66}
+.postcard-export.is-tight-2 .pc-foot{padding-top:14px}
 .letter-world.is-entered .letter-card{animation:unfoldIn .95s var(--ease) both}
 @keyframes unfoldIn{
   0%{opacity:0;transform:translateY(38px) rotateX(-16deg) scale(.955)}

@@ -1322,68 +1322,110 @@
     })();
 
     ready.then(function () {
-      // 인스타 스토리 9:16 (1080×1920) 전용 연하장 포스터 프레임으로 감싸서 캡처
-      const clone = card.cloneNode(true);
-      clone.removeAttribute('id');
-      clone.classList.remove('is-revealed');
-      clone.classList.add('is-capturing');
-      const dropIds = clone.querySelectorAll('[id]');
-      for (let i = 0; i < dropIds.length; i++) dropIds[i].removeAttribute('id');
+      // 인스타 스토리 9:16 (1080×1920) 전용 단일 엽서형 연하장 (웹 카드 복제 X)
+      const q = QUOTES[currentIndex];
+      if (!q) throw new Error('no quote');
 
-      // 봉투의 클래퍼보드 왁스 씰을 복제해 카드 오른쪽 아래 포인트로 얹음
-      const srcSeal = document.querySelector('#sleeve .seal');
-      if (srcSeal) {
-        const sealClone = srcSeal.cloneNode(true);
-        sealClone.classList.add('export-seal');
-        clone.appendChild(sealClone);
+      const esc = escapeHtml;
+      const isLatin = q.lang !== 'kr' && q.lang !== 'ja';
+      const mainLines = Array.isArray(q.quote) ? q.quote.join('<br>') : esc(q.quote);
+      const quoteClass = isLatin ? 'pc-quote is-en' : (q.lang === 'ja' ? 'pc-quote is-ja' : 'pc-quote is-kr');
+      const mainQuoteHtml = Array.isArray(q.quote)
+        ? q.quote.map(function (ln) { return esc(ln); }).join('<br>')
+        : esc(q.quote);
+
+      let krHtml = '';
+      if (isLatin && q.kr) {
+        const krLines = Array.isArray(q.kr) ? q.kr : [q.kr];
+        krHtml = '<p class="pc-kr">' + krLines.map(function (ln) { return esc(ln); }).join('<br>') + '</p>';
+      } else if (q.lang === 'ja' && q.kr) {
+        const krLines = Array.isArray(q.kr) ? q.kr : [q.kr];
+        krHtml = '<p class="pc-kr">' + krLines.map(function (ln) { return esc(ln); }).join('<br>') + '</p>';
       }
 
-      const poster = document.createElement('div');
-      poster.className = 'export-poster';
-      const flakes = [
-        [6, 7, 3, 0.42], [18, 12, 2, 0.28], [86, 6, 2.5, 0.36], [93, 14, 3.5, 0.48],
-        [10, 29, 2, 0.22], [91, 34, 2, 0.25], [7, 74, 2.5, 0.30], [93, 79, 2, 0.24],
-        [14, 92, 3, 0.40], [88, 91, 2.5, 0.34], [74, 10, 1.8, 0.24], [28, 95, 2, 0.26]
-      ];
-      let flakeHtml = '';
-      for (let i = 0; i < flakes.length; i++) {
-        const f = flakes[i];
-        flakeHtml += '<span class="export-flake" style="left:' + f[0] + '%;top:' + f[1] + '%;width:' + f[2] + 'px;height:' + f[2] + 'px;opacity:' + f[3] + ';"></span>';
-      }
-      poster.innerHTML =
-        flakeHtml +
-        '<div class="export-head">' +
-          '<div class="export-meta"><span>✦ 2026 — 2027</span><span>A YEAR-END LETTER</span></div>' +
-          '<div class="export-title">Happy New Year<span class="export-dot">.</span></div>' +
-          '<div class="export-sub">올해를 함께해 준 당신에게</div>' +
-        '</div>' +
-        '<div class="export-body"></div>' +
-        '<div class="export-foot">' +
-          '<span class="export-foot-line"></span>' +
-          '<span class="export-foot-text">WITH LOVE &amp; CINEMA · © 2026 SEO-YOUNG</span>' +
-          '<span class="export-foot-line"></span>' +
+      const srcImg = $('#stillImg');
+      const stillSrc = (srcImg && (srcImg.currentSrc || srcImg.getAttribute('src'))) || q.still || '';
+      const titleKo = q.titleKo || q.title || '';
+      const titleEn = q.titleEn || '';
+      const year = q.year || '';
+      const metaTitle = titleKo + (titleEn ? '  ·  ' + titleEn : '') + (year ? ' (' + year + ')' : '');
+
+      const srcSealSvg = document.querySelector('#sleeve .seal .seal-icon');
+      const sealMarkup = srcSealSvg ? srcSealSvg.outerHTML : '';
+
+      const postcard = document.createElement('div');
+      postcard.className = 'postcard-export';
+      postcard.innerHTML =
+        '<div class="pc-frame">' +
+          '<div class="pc-corner pc-corner--tl"></div>' +
+          '<div class="pc-corner pc-corner--tr"></div>' +
+          '<div class="pc-corner pc-corner--bl"></div>' +
+          '<div class="pc-corner pc-corner--br"></div>' +
+
+          '<header class="pc-top">' +
+            '<span class="pc-top-year">2026 — 2027</span>' +
+            '<span class="pc-top-label">YEAR-END LETTER</span>' +
+          '</header>' +
+
+          '<div class="pc-title-block">' +
+            '<div class="pc-title-eyebrow">A LITTLE NOTE FOR YOU</div>' +
+            '<div class="pc-title">Happy New Year<span class="pc-dot">.</span></div>' +
+          '</div>' +
+
+          '<figure class="pc-still">' +
+            '<div class="pc-still-box">' +
+              '<img class="pc-still-img" src="' + esc(stillSrc) + '" crossorigin="anonymous" alt="">' +
+            '</div>' +
+            '<figcaption class="pc-still-cap">' + esc(metaTitle) + '</figcaption>' +
+          '</figure>' +
+
+          '<div class="pc-quote-block">' +
+            '<blockquote class="' + quoteClass + '">' + mainQuoteHtml + '</blockquote>' +
+            krHtml +
+          '</div>' +
+
+          '<div class="pc-divider"><span class="pc-div-line"></span><span class="pc-div-star">✦</span><span class="pc-div-line"></span></div>' +
+
+          '<div class="pc-letter">' +
+            '<p class="pc-letter-body">올 한 해 곁에 있어 줘서 정말 고마웠어요.<br>다가오는 2027년도 다정하고<br>무사한 날들만 가득하길 바랍니다.</p>' +
+          '</div>' +
+
+          '<footer class="pc-foot">' +
+            '<div class="pc-sign">' +
+              '<span class="pc-sign-when">한 해의 끝에서</span>' +
+              '<span class="pc-sign-name">SEO-YOUNG</span>' +
+            '</div>' +
+            '<div class="pc-seal">' + sealMarkup + '</div>' +
+          '</footer>' +
         '</div>';
-      poster.querySelector('.export-body').appendChild(clone);
 
       const host = document.createElement('div');
       host.className = 'capture-host';
       host.style.cssText = 'position:fixed;left:0;top:0;width:540px;height:960px;z-index:2147483647;pointer-events:none;clip-path:inset(100%);-webkit-clip-path:inset(100%);';
-      host.appendChild(poster);
+      host.appendChild(postcard);
       document.body.appendChild(host);
 
-      // 카드가 포스터 중앙 슬롯을 넘치면 단계적으로 타이트하게 조정
-      const body = poster.querySelector('.export-body');
-      const maxH = body.clientHeight || 730;
-      if (clone.scrollHeight > maxH + 2) clone.classList.add('cap-tight-1');
-      if (clone.scrollHeight > maxH + 2) clone.classList.add('cap-tight-2');
+      const waitImg = postcard.querySelector('.pc-still-img');
+      const readyImg = (waitImg && waitImg.getAttribute('src'))
+        ? new Promise(function (resolve) {
+            if (waitImg.complete && waitImg.naturalWidth > 0) { resolve(); return; }
+            waitImg.addEventListener('load', resolve, { once: true });
+            waitImg.addEventListener('error', resolve, { once: true });
+            setTimeout(resolve, 2500);
+          })
+        : Promise.resolve();
 
-      const scale = 1080 / poster.offsetWidth;
-      return window.html2canvas(poster, {
-        backgroundColor: '#0e0e10',
-        scale: scale,
-        useCORS: true,
-        allowTaint: false,
-        logging: false
+      return readyImg.then(function () {
+        const frame = postcard.querySelector('.pc-frame');
+        if (frame && frame.scrollHeight > frame.clientHeight + 2) postcard.classList.add('is-tight-1');
+        if (frame && frame.scrollHeight > frame.clientHeight + 2) postcard.classList.add('is-tight-2');
+        return window.html2canvas(postcard, {
+          backgroundColor: '#f4efe6',
+          scale: 2,
+          useCORS: true,
+          allowTaint: false,
+          logging: false
+        });
       }).then(function (canvas) {
         if (host.parentNode) host.parentNode.removeChild(host);
         return canvas;
